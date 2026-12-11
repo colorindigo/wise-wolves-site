@@ -15,7 +15,11 @@
           mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%);
 }
 .wwPhilLines path {
-  fill: none; stroke: var(--slate, #9DAAB5); stroke-opacity: 0.5; /* «бледнее в 2 раза» */ stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--slate, #9DAAB5); /* прозрачность — на всём лого, см. ниже */ stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 0 200;
 }
 @media (max-width: 900px) { .wwPhilLines { display: none; } }
+/* Владелец 11.12.2026: «убрать соединения». Прозрачность 0.5 стояла на каждой линии, и там, где линии заходят друг на друга,
+   она складывалась: на стыках проступали тёмные точки. Теперь линии сплошные, а «бледнее в 2 раза» — прозрачность всего лого:
+   перекрытия рисуются одним тоном. */
+.wwPhilLines { opacity: 0.5; }
