@@ -64,8 +64,9 @@
     var legal = qa('.site-footer__legal');
     var brand = el('div', 'wwFoot__cell wwFoot__brand', [
       el('div', 'wwFoot__call', [
-        el('p', 'wwFoot__tag', [(q('.site-footer__tagline') || {}).textContent || '']),
-        tel && copy(tel, 'wwFoot__tel')
+        tel && copy(tel, 'wwFoot__tel'),
+        // Слоган — под телефоном, а не над ним. Владелец 11.12.2026: «подпись под телефон, а не над».
+        el('p', 'wwFoot__tag', [(q('.site-footer__tagline') || {}).textContent || ''])
       ]),
       legal[0] && legal[0].cloneNode(true)
     ]);
