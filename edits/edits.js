@@ -44,9 +44,12 @@
      (владелец 11.12.2026: «убери галочки… пока только скрой»). */
   var DEV = /[?&]edits\b/.test(location.search);
   function run(id) { var l = css(id); if (l) l.disabled = false; var e = (window.WWEdit || {})[id]; if (e) e.on(); }
+  /* Страница показывается только после того, как правки применены (класс ww-ready; скрытие — в <head>, см. tools/edits.py).
+     Владелец 11.12.2026: «когда обновляешь страницу, на хиро фоне старый фон и мусор — убери всё». */
+  function ready() { requestAnimationFrame(function () { document.documentElement.classList.add('ww-ready'); }); }
   function start() {
-    if (!DEV) { ids().forEach(run); return; }
-    ids().forEach(function (id) { set(id, off.indexOf(id) < 0); }); build();
+    if (!DEV) { ids().forEach(run); ready(); return; }
+    ids().forEach(function (id) { set(id, off.indexOf(id) < 0); }); build(); ready();
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
