@@ -1,0 +1,6 @@
+/* E33 · Три карточки услуг с кнопкой («Portfolio management», «Investment advice», «Brokerage») — содержимое у низа с тем же
+   полем, что у остальных карточек. Владелец 11.12.2026: «опустить все три блока с кнопками ниже, как контент на остальных».
+   Было: у карточек-ссылок (--linked) сайт добавлял снизу 2.25rem под стрелку страницы About (на 1440 поле 72 вместо 36), а
+   «Investment advice» и «Brokerage» стояли от верха, и под кнопкой оставалась пустота. Стало: поле снизу — общее --pad, все
+   три прижаты к низу, как «Portfolio management» и «Payment accounts». */
+.puzzle-wrap .puzzle__piece--core.puzzle__piece--linked { padding-bottom: var(--pad) !important; align-content: end !important; }

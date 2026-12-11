@@ -31,3 +31,6 @@
 @media (prefers-reduced-motion: reduce) {
   .home-hero .hero-corner .wwCornerIcon path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
+/* Обводка 1.6 вместо 3 файла The Vault — как обводки кнопок и стрелок сайта. Владелец 11.12.2026: «иконку тоньше, как все
+   остальные бордеры». */
+.home-hero .hero-corner .wwCornerIcon g { stroke-width: 1.6; }
