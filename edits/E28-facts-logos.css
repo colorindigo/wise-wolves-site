@@ -73,24 +73,53 @@
 .facts .facts__mission { --wwFactsInk: #000; }
 .facts .facts__philanthropy { --wwFactsInk: #5C2483; }
 .facts .facts__mission, .facts .facts__philanthropy {
+  --wb-in: var(--ease-enter, cubic-bezier(0.72, 0, 0, 1)); --wb-out: var(--ease-exit, cubic-bezier(1, 0, 0.28, 1));
   --wwFactsPale: 1;
   background: linear-gradient(160deg, rgb(237 242 247 / calc(var(--wwFactsPale) * 100%)), rgb(225 233 241 / calc(var(--wwFactsPale) * 100%))), var(--wwFactsInk) !important;
-  transition: --wwFactsPale 0.5s var(--wb-out), box-shadow 0.3s ease, scale 0.3s ease !important;
+  transition: --wwFactsPale 0.6s var(--wb-out), box-shadow 0.6s var(--wb-out) !important;
 }
 .facts .facts__mission:hover, .facts .facts__philanthropy:hover {
   --wwFactsPale: 0;
-  transition: --wwFactsPale 0.5s var(--wb-in), box-shadow 0.3s ease, scale 0.3s ease !important;
+  transition: --wwFactsPale 0.6s var(--wb-in), box-shadow 0.6s var(--wb-in) !important;
+  scale: none !important;
   box-shadow: 0 clamp(32px,4.65vw,67px) clamp(48px,6.95vw,100px) color-mix(in srgb, var(--navy) 26%, transparent) !important;
 }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy) :is(h2, h3, p, p a),
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy)::before,
-.facts .facts__cards :is(.facts__mission, .facts__philanthropy)::after { transition: color 0.5s var(--wb-out), background-color 0.5s var(--wb-out); }
+.facts .facts__cards :is(.facts__mission, .facts__philanthropy)::after { transition: color 0.6s var(--wb-out), background-color 0.6s var(--wb-out) !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover :is(h2, h3, p, p a),
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover::before,
-.facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover::after { transition-timing-function: var(--wb-in); }
+.facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover::after { transition-timing-function: var(--wb-in) !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover :is(h2, h3) { color: #fff !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover :is(p, p a, p.fine-note) { color: rgba(255, 255, 255, 0.72) !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover p.fine-note { opacity: 1 !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover::after { background: #fff !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover::before { background: rgba(255, 255, 255, 0.1) !important; }
 .facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover .wbBtn { --wb-fill: #fff !important; --wb-lab: var(--wwFactsInk) !important; --wb-hv: #fff !important; }
+
+/* Владелец 11.12.2026: «должны мягко перекрашиваться, а не дёргаться, и контент тоже на том же месте быть». Рост карточки
+   на 2 % (E17) снят — содержимое стоит на месте. Цвета кнопки (переменные E03) зарегистрированы как цвета и перетекают
+   вместе с плашкой, а не прыгают; все переходы карточки — 0.6 с, кривые --wb-in / --wb-out.
+   Эти две кривые E03 задаёт только на кнопках; на карточке они объявлены заново (из --ease-enter / --ease-exit сайта) —
+   без этого var() в transition делал всё объявление недействительным, и цвет переключался скачком. */
+@property --wb-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --wb-lab { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --wb-hv { syntax: '<color>'; inherits: true; initial-value: transparent; }
+.facts .facts__cards :is(.facts__mission, .facts__philanthropy) .wbBtn {
+  transition: box-shadow 0.45s var(--wb-out), color 0.35s var(--wb-out),
+    --wb-fill 0.6s var(--wb-out), --wb-lab 0.6s var(--wb-out), --wb-hv 0.6s var(--wb-out) !important;
+}
+.facts .facts__cards :is(.facts__mission, .facts__philanthropy):hover .wbBtn {
+  transition: box-shadow 0.45s var(--wb-out), color 0.35s var(--wb-out),
+    --wb-fill 0.6s var(--wb-in), --wb-lab 0.6s var(--wb-in), --wb-hv 0.6s var(--wb-in) !important;
+}
+
+/* Владелец 11.12.2026: «подпись в 2 строки или 3» — описание «Philanthropy» той же меры, что у «A family company» (46ch,
+   как у .facts__mission-body в стилях сайта). «А 3 group мельче, как во второй подподпись» — строка про лицензии набрана как
+   сноска «Wise Wolves does not collect donations…»: 0.72rem / 1.5, тот же тон и прозрачность; при наведении — белая на 72 %. */
+.facts .facts__phil-body { max-width: 46ch !important; }
+.facts .facts__mission p.wwLic {
+  font-size: 0.72rem !important; line-height: 1.5 !important; letter-spacing: 0.005em;
+  color: var(--ink-600) !important; opacity: 0.75; margin-top: 0.55rem !important;
+}
+.facts .facts__cards .facts__mission:hover p.wwLic { color: rgba(255, 255, 255, 0.72) !important; opacity: 1; }
