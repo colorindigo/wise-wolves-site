@@ -368,7 +368,7 @@ function makeFlow(im, S, VH) {
 // возьми там с видео», «в первом блоке будет онбординг телефона, а во втором чат», «не нужно просто заставку».
 // Было: отдельный телефон с заставкой, нарисованной кодом, и статичный кадр видео под первым экраном флоу.
 // Отдаёт два холста 780 × 1688 (pt × 2): bg — видео с затемнением, обновляется вызовом update(); top — слои экрана.
-function makeSplashLayer(im, video) {
+function makeSplashLayer(im, video, poster) {
   // Выгрузка Figma кладёт слои на непрозрачный чёрный. Текст и логотип белые (знак — белый с прозрачностью), поэтому
   // прозрачность восстанавливается по яркости: белый, альфа = яркость. Кнопки непрозрачны — берутся по своим
   // прямоугольникам (16, 2 и 16, 66; 358 × 56; радиус 12).
@@ -388,18 +388,23 @@ function makeSplashLayer(im, video) {
     [2, 66].forEach((y) => t.roundRect(16 * 2, (688 + y) * 2, 358 * 2, 56 * 2, 12 * 2));
     t.clip(); t.drawImage(im.sp_footer, 0, 688 * 2, 780, 312); t.restore();
   }
-  const bg = document.createElement('canvas'); bg.width = 780; bg.height = 1688;
+  // Фон — 3× (1170 × 2532): видео 1080 × 1920 (было 720 × 1280 в холсте 2×, владелец: «видео… мутное»). Пока видео не
+  // готово, рисуется его первый кадр (poster, video/splash.jpg) — видео стартует с того же кадра, подмена не видна.
+  const Q = 3;
+  const bg = document.createElement('canvas'); bg.width = 390 * Q; bg.height = 844 * Q;
   const c = bg.getContext('2d');
   let shown = -1;
   // true — если кадр видео сменился и холст перерисован
   function update() {
-    const vw = video.videoWidth, vh = video.videoHeight;
-    if (!vw || video.readyState < 2) { if (shown === -1) { c.fillStyle = '#000'; c.fillRect(0, 0, 780, 1688); shown = -2; return true; } return false; }
-    if (video.currentTime === shown) return false;
-    shown = video.currentTime;
-    c.setTransform(2, 0, 0, 2, 0, 0);
+    const live = video.videoWidth && video.readyState >= 2;
+    const src = live ? video : poster;
+    if (!live) { if (shown !== -1 || !poster) return false; }
+    else if (video.currentTime === shown) return false;
+    shown = live ? video.currentTime : -2;
+    const vw = live ? video.videoWidth : poster.width, vh = live ? video.videoHeight : poster.height;
+    c.setTransform(Q, 0, 0, Q, 0, 0);
     const sc = Math.max(390 / vw, 844 / vh), w = vw * sc, h = vh * sc;   // по заполнению кадра 390 × 844, по центру
-    c.drawImage(video, (390 - w) / 2, (844 - h) / 2, w, h);
+    c.drawImage(src, (390 - w) / 2, (844 - h) / 2, w, h);
     c.globalAlpha = 0.4; c.fillStyle = '#000';
     c.globalCompositeOperation = 'soft-light'; c.fillRect(0, 0, 390, 844);
     c.globalCompositeOperation = 'source-over'; c.fillRect(0, 0, 390, 844);
@@ -414,19 +419,22 @@ function makeSplashLayer(im, video) {
 // 20509:16952, скелетон «$ .00» и кольца графика — `loading / preloader` 20645:20907). Владелец 11.12.2026: «на втором не чат
 // показывать, а главную, и что там делаем рефреш — анимация скелетонов и графика, когда он белый, и потом обновление данных,
 // и так по кругу через 10 сек». Видео 20 с: два обновления по 10 с, 2,234,920 → 2,236,480 → обратно — петля без шва.
-// Записано headless Chrome по виртуальному времени, 780 × 1688 (2×), 30 к/с. Кадр 844 pt вписан в экран телефона по высоте.
-function makeHome(video, S, VH) {
+// Записано headless Chrome (screencast в реальном времени), 1170 × 2532 (3×), 30 к/с; владелец 11.12.2026: «видео… в лучшем
+// разрешении… а то мутное» — было 390 × 844. Кадр 844 pt вписан в экран телефона по высоте.
+function makeHome(video, S, VH, poster) {
   const W = 390 * S, H = VH * S;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   const k = VH / 844, dw = 390 * S * k, dx = (W - dw) / 2;
   let shown = -1;
+  // пока видео не готово — его первый кадр (poster, video/home-refresh.jpg); видео начинается с того же кадра
   function update() {
-    if (!video.videoWidth || video.readyState < 2) { if (shown === -1) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); shown = -2; return true; } return false; }
-    if (video.currentTime === shown) return false;
-    shown = video.currentTime;
+    const live = video.videoWidth && video.readyState >= 2;
+    if (!live) { if (shown !== -1 || !poster) return false; }
+    else if (video.currentTime === shown) return false;
+    shown = live ? video.currentTime : -2;
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-    c.drawImage(video, dx, 0, dw, H);
+    c.drawImage(live ? video : poster, dx, 0, dw, H);
     return true;
   }
   update();
@@ -487,20 +495,20 @@ export async function mount(stage, opt = {}) {
     v.ready = new Promise((res) => { if (v.readyState >= 2) res(); else { v.addEventListener('loadeddata', res, { once: true }); v.addEventListener('error', res, { once: true }); } });
     return v;
   };
-  const video = mkVideo('video/splash.mp4'), homeVideo = mkVideo('video/home-refresh.mp4');
+  const video = mkVideo('video/splash.mp4?v=3x'), homeVideo = mkVideo('video/home-refresh.mp4?v=3x')   // ?v — новые файлы мимо кэша;
   const videos = [video, homeVideo];
-  const [gltf, matcap, imgs] = await Promise.all([
+  const [gltf, matcap, imgs, splashPoster, homePoster] = await Promise.all([
     new GLTFLoader().loadAsync(BASE + 'phone.glb'),
     new THREE.TextureLoader().loadAsync(BASE + 'matcap.png'),
     Promise.all([...NAMES.map((n) => loadImg(`${BASE}screens/${n}.jpg`)), ...PNG.map((n) => loadImg(`${BASE}screens/${n}.png`)),
       ...SPL.map((n) => loadImg(`${BASE}screens/splash_${n}.png`))]),
-    video.ready, homeVideo.ready,
+    loadImg(BASE + 'video/splash.jpg?v=3x'), loadImg(BASE + 'video/home-refresh.jpg?v=3x'),
     Promise.all(fonts.map((f) => f.load().then(() => document.fonts.add(f)))),
   ]);
   if (opt.cancelled && opt.cancelled()) return null;
   const im = {};
   [...NAMES, ...PNG, ...SPL.map((n) => `sp_${n}`)].forEach((n, i) => (im[n] = imgs[i]));
-  const sl = makeSplashLayer(im, video);
+  const sl = makeSplashLayer(im, video, splashPoster);
   im.ns_splash = sl.top; im.splash_bg = sl.bg; im.splashLive = sl.update;
   // таб-бар главной с затуханием сверху: под ним прокручивается содержимое
   {
@@ -540,9 +548,12 @@ export async function mount(stage, opt = {}) {
   const islandGeo = flatGeometry(126 * PT, 37 * PT, 18.5 * PT);
   const islandMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 1, depthWrite: false });
 
-  const flow = makeFlow(im, 2, VH);
-  const home = makeHome(homeVideo, 2, VH);
-  const makeTex = (cv) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1; return t; };
+  // Экраны — холсты 3× (было 2×) с анизотропной фильтрацией на максимум: экран наклонён, и без неё мип-уровни размывали
+  // текст (владелец 11.12.2026: «видео… мутное»).
+  const flow = makeFlow(im, 3, VH);
+  const home = makeHome(homeVideo, 3, VH, homePoster);
+  const ANISO = renderer.capabilities.getMaxAnisotropy();
+  const makeTex = (cv) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t; };
   const flowTex = makeTex(flow.canvas), homeTex = makeTex(home.canvas);
 
   // Свечение за телефоном (владелец 11.12.2026: «за телефоном небольшое свечение, чтоб не сливалось с фоном, но сильно
