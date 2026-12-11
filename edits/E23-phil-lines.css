@@ -1,19 +1,21 @@
 /* E23 · Линии интро справа от «Capital has to be…» — см. E23-phil-lines.js.
-   SVG за текстом, в пустом поле справа: правый край кадра уходит за край окна на 22 % его ширины, лишнее срезает секция.
+   SVG за текстом, по центру секции.
    Края кадра уходят в прозрачность маской-эллипсом (владелец 11.12.2026: «тут тоже уводить в фейд») — линии не обрываются
    о край. Цвет — --slate (бледнее чернил, владелец 11.12.2026), толщину и подрезку задаёт скрипт. На узких экранах (≤ 900) места справа нет — не показывается. */
 .philosophy .phil__stage { z-index: 1; }
 .philosophy:has(.wwPhilLines) { overflow-x: clip; }
 .wwPhilLines {
   position: absolute; z-index: 0; pointer-events: none;
-  right: 0; top: 50%; translate: 22% -50%;
+  /* по центру секции точкой схода линий: в кадре 1920×1080 она в (957, 469), на 71 выше середины — кадр сдвинут вниз на
+     71/1080 своей высоты (владелец 11.12.2026: «строковый лого делаем в центре блока») */
+  left: 50%; top: 50%; translate: -50% calc(-50% + 6.57%);
   width: min(60%, 1000px); aspect-ratio: 16 / 9; height: auto;
   overflow: visible;
   -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%);
           mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%);
 }
 .wwPhilLines path {
-  fill: none; stroke: var(--slate, #9DAAB5); stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--slate, #9DAAB5); stroke-opacity: 0.5; /* «бледнее в 2 раза» */ stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 0 200;
 }
 @media (max-width: 900px) { .wwPhilLines { display: none; } }
