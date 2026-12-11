@@ -70,6 +70,12 @@
       legal[0] && legal[0].cloneNode(true)
     ]);
     var copyr = el('div', 'wwFoot__cell wwFoot__copy', [q('.site-footer__copy') && q('.site-footer__copy').cloneNode(true)]);
+    // Копирайт в две строки: «© 2026 Wise Wolves Group Ltd,» / «reg. no. HE 366896.» Владелец 11.12.2026: «копирайты в 2 строки».
+    var cp = copyr.querySelector('.site-footer__copy');
+    if (cp) {
+      var tn = [].slice.call(cp.childNodes).find(function (n) { return n.nodeType === 3 && /,\s+reg\./.test(n.textContent); });
+      if (tn) { var i = tn.textContent.search(/,\s+reg\./) + 1, rest = tn.splitText(i); rest.textContent = rest.textContent.replace(/^\s+/, ''); cp.insertBefore(document.createElement('br'), rest); }
+    }
     var mark = el('div', 'wwFoot__cell wwFoot__mark', [q('.site-footer__mark') && q('.site-footer__mark').cloneNode(true)]);
     var fine = el('div', 'wwFoot__cell wwFoot__fine', [legal[1] && legal[1].cloneNode(true)]);
 

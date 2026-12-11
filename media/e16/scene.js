@@ -495,7 +495,7 @@ export async function mount(stage, opt = {}) {
     v.ready = new Promise((res) => { if (v.readyState >= 2) res(); else { v.addEventListener('loadeddata', res, { once: true }); v.addEventListener('error', res, { once: true }); } });
     return v;
   };
-  const video = mkVideo('video/splash.mp4?v=3x'), homeVideo = mkVideo('video/home-refresh.mp4?v=3x')   // ?v — новые файлы мимо кэша;
+  const video = mkVideo('video/splash.mp4?v=3x'), homeVideo = mkVideo('video/home-refresh.mp4?v=3x');   // ?v — новые файлы мимо кэша
   const videos = [video, homeVideo];
   const [gltf, matcap, imgs, splashPoster, homePoster] = await Promise.all([
     new GLTFLoader().loadAsync(BASE + 'phone.glb'),
