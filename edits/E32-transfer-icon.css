@@ -1,0 +1,7 @@
+/* E32 · Иконка блока трансфера в хиро (см. E32-transfer-icon.js). 48×48 — натуральный размер компонента, обводка 3 как в
+   файле; цвет — цвет заголовка. До заголовка 16: шаг сетки блока 8 плюс 8. */
+.home-hero .hero-corner .wwCornerIcon { display: block; width: 48px; height: 48px; color: var(--ink-900); margin-bottom: 8px; }
+.home-hero .hero-corner .wwCornerIcon svg { display: block; width: 100%; height: 100%; }
+/* У рисунка поле 4 px с каждой стороны рамки (чернила от 4 до 44 из 48), поэтому рамка выносится на 4 px наружу: видимый
+   край иконки — на краю заголовка (справа на десктопе, слева на телефоне). */
+.home-hero .hero-corner .wwCornerIcon { margin-left: -4px; margin-right: -4px; }
