@@ -19,7 +19,7 @@
     box.append(btn);
     // Владелец 11.12.2026: «у кнопки риска сделай вопросительный знак в кружке, иконку слева от текста». Значок собран тем же
     // перекатом, что надпись (.wbBtn__text с __o и __c), поэтому при наведении он меняет цвет вместе с ней.
-    var svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+    var svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" ' +
       'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>' +
       '<path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.2-2.45 3.6"/><path d="M12 17.1v.01"/></svg>';
     ico = document.createElement('span'); ico.className = 'wbBtn__text wwRiskIco'; ico.setAttribute('aria-hidden', 'true');
