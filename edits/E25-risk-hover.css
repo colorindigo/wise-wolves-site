@@ -25,3 +25,7 @@
 .wwRisk__pop .risknote__label { margin: 0; }
 .wwRisk__pop .risknote__text { margin: 0; }
 .wwRisk__pop .risknote__rest { display: inline !important; }
+/* Владелец 11.12.2026: «тут кнопки местами поменять и убрать стрелку риска». «Risk notice» — первой, слева от «Explore
+   our solutions», и без стрелки: стрелка у неё вела бы на страницу, а кнопка теперь в первую очередь раскрывает плашку. */
+.wwRisk { order: -1; }
+.wwRisk .risknote__more > span:has(> .wbArrow) { display: none !important; }
