@@ -1,0 +1,78 @@
+/* E16 · Блок «One private app…» — секция на чёрном, два живых 3D-телефона вместо картинки
+   Владелец 11.12.2026: «тут будет врезка на чёрном фоне и телефоны делаем на three.js как мы делали для видео с Олегом,
+   на котором можно кликать и там будет идти флоу онбординга и вход на главную…, всё в 3D без видео»; затем: «фон без
+   оттенка чисто черный, заголовок чисто белый», «в первом блоке будет онбординг телефона, а во втором чат», «ракурсы
+   телефонов… вот такой делай и крупнее телефоны» (образец — два наклонённых телефона), «наверное весь вот этот блок с
+   текстами тоже на чёрном», «уголки только у края экрана браузера закругляются, и всё».
+   Где: главная, секция .platform--white целиком — заголовок, абзац, кнопка, телефоны и список из четырёх пунктов.
+   Было: белый градиент секции, справа картинка — два плоских телефона (чат Concierge и главная с кольцом); первая сборка
+   E16 — плашка на полях контента (--card-plate #0d1216, затем #000), список под ней на белом.
+   Стало:
+   - вся секция — чисто чёрная #000 во всю ширину окна, углы 32 сквирклом у краёв окна;
+   - текст светлый: заголовок целиком #fff, абзац --mist; в списке названия #fff, описания --steel, линия над списком
+     --line-on-dark — пары сайта для тёмных секций; кнопка «Explore the membership» — белая с тёмной надписью (цвета ставит
+     скрипт, наведение — E03);
+   - справа сцена three.js (media/e16/scene.js): модель телефона владельца из Spline и маткап тёмного матового металла
+     v6 — те же, что во вставках ролика WW Oleg. Левый телефон кликается: заставка с видео из Figma → онбординг → главная;
+     правый сам проигрывает чат с менеджером и консьержем. Копия блока не менялась. */
+.platform--white.e16 {
+  background: #000 !important;   /* «фон без оттенка, чисто чёрный» */
+  border-radius: 32px;
+  corner-shape: squircle;
+  color: var(--mist);
+}
+.platform--white.e16 .platform__inner h2,
+.platform--white.e16 .platform__inner h2 em { color: #fff; }   /* «заголовок чисто белый»: обе строки, без --accent-blue */
+.platform--white.e16 .platform__lede { color: var(--mist); }
+.platform--white.e16 .platform__features { border-top-color: var(--line-on-dark) !important; }
+.platform--white.e16 .platform__features dt { color: #fff; }
+.platform--white.e16 .platform__features dd { color: var(--steel); }
+
+/* сетка: колонка текста — по заголовку (он не переносится), сцене — всё остальное до правого края окна */
+@media (min-width: 940px) {
+  .platform--white.e16 .platform__inner { grid-template-columns: auto minmax(0, 1fr) !important; column-gap: clamp(24px, 3vw, 48px) !important; }
+  .platform--white.e16 .platform__shots {
+    margin: calc(-1 * clamp(32px, 4vw, 64px)) calc(-1 * var(--gutter)) calc(-1 * clamp(16px, 2vw, 32px)) 0 !important;
+    width: auto !important;
+    height: clamp(620px, 56vw, 840px) !important;   /* «крупнее телефоны» */
+  }
+}
+
+/* место под сцену: прежняя картинка 420 × 500 уступает холсту на всю колонку */
+.platform--white.e16 .platform__phone { display: none !important; }
+.platform--white.e16 .platform__shots {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  height: clamp(520px, 46vw, 720px);
+}
+.e16-stage { position: absolute; inset: 0; }
+/* свечение за телефонами — слой на всю секцию позади холста (рисует media/e16/scene.js); секция изолирована, чтобы слой
+   с z-index −1 лёг над её чёрным фоном, но под всем содержимым */
+.platform--white.e16 { position: relative; isolation: isolate; }
+.e16-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+.e16-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+  /* края холста гаснут: свечение за телефонами шире холста и иначе обрывалось ровной границей на чёрном */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 939px) {
+  /* телефон: сцена под текстом, во всю ширину окна */
+  .platform--white.e16 .platform__shots {
+    width: auto;
+    height: clamp(420px, 118vw, 620px);
+    margin: 8px calc(-1 * var(--gutter)) 0;
+  }
+}
+@media (max-width: 700px) {
+  .platform--white.e16 { border-radius: 24px; }
+  /* заголовок сайта не переносится (nowrap): на узкой колонке строка «for payments, investing» шире колонки —
+     кегль считается от ширины, чтобы самая длинная строка влезла */
+  .platform--white.e16 .platform__title { font-size: min(2.3rem, 7.6vw) !important; }
+}
+
+/* Шапка над чёрной секцией остаётся белой, как везде. Владелец 11.12.2026: «тут чёрный убираем, пусть как раньше белая
+   была» (про пилюлю меню). Инверсия шапки (чёрная пилюля со свечением) снята. */

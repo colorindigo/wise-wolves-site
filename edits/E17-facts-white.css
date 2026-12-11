@@ -1,0 +1,55 @@
+/* E17 · Блок «3 · Details» с карточками «A family company» и «Philanthropy» — на белом. Владелец 11.12.2026: «этот блок
+   тоже белый и две секции в строках со скруглением» (следом за Insights, E15).
+   Было: тёмный градиент сайта с лучами и сеткой точек (::before); карточка «A family company» белая, «Philanthropy» —
+   полупрозрачная светлая; углы 4; линия над цифрой светлая; кнопки «Details» и «Learn more» белые.
+   Стало: фон белый, точек нет; обе карточки одинаковые — без заливки, бледная обводка --line, углы 24 сквирклом (как
+   карточки Insights); тексты чернилами (--ink-900 заголовки, --ink-600 текст); линия над цифрой --line; все три кнопки
+   залитые чернилами. Тона кнопок E03 записаны на самих кнопках — переопределение на кнопках. */
+.facts.facts { background: #fff !important; color: var(--ink-600) !important; }
+.facts.facts::before { display: none !important; }
+
+.facts .facts__top-item { border-color: var(--line) !important; }
+.facts .facts__figure { color: var(--ink-900) !important; }
+.facts .facts__label { color: var(--ink-600) !important; }
+
+.facts .facts__mission,
+.facts .facts__philanthropy {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+  border-radius: 24px !important; corner-shape: squircle;
+}
+.facts .facts__mission-title, .facts .facts__phil-title { color: var(--ink-900) !important; }
+.facts .facts__mission-body, .facts .facts__phil-body { color: var(--ink-600) !important; }
+.facts .facts__philanthropy .fine-note { color: var(--ink-600) !important; opacity: 0.75; }
+
+.facts .facts__details.wbBtn,
+.facts .facts__phil-cta.wbBtn,
+.facts .facts__mission-cta.wbBtn {
+  --wb-fill: var(--ink-900) !important;
+  --wb-lab: #fff !important;
+  --wb-hv: var(--ink-900) !important;
+}
+/* Абзац про лицензии (E17 js) — второй абзац описания: между абзацами шаг строки, а не отступ до кнопки. */
+.facts .facts__mission-body:has(+ .wwLic) { margin-bottom: 0.75rem !important; }
+/* Знак Together Forever рисуется цветом текста: на тёмном он был --mist на 70 %, на белом — --steel целиком. */
+.facts .facts__phil-mark { color: var(--steel) !important; opacity: 1 !important; }
+/* Заголовки карточек — 500, как подписи карточек услуг (E13); было 300. Владелец 11.12.2026: «заголовки жирным». */
+.facts .facts__mission-title, .facts .facts__phil-title { font-weight: 500 !important; }
+/* Ховер карточек — как у карточек услуг выше (E13): карточка не двигается, под ней тень размером appbooster и цветом меню
+   шапки, 0.3 с ease. Обводка на наведении гаснет — край рисует тень. Владелец 11.12.2026: «ховер плашек как и везде выше,
+   с тенью». Секция больше не обрезает: тень уходит ниже карточек. */
+.facts.facts { overflow: visible !important; position: relative; z-index: 1; }  /* слоем над следующей секцией: тень ложится на неё, а не обрывается */
+.facts .facts__mission,
+.facts .facts__philanthropy {
+  box-shadow: inset 0 0 0 1px var(--line), 0 0 0 color-mix(in srgb, var(--navy) 0%, transparent) !important;
+  transition: box-shadow 0.3s ease !important;
+}
+.facts .facts__mission:hover,
+.facts .facts__philanthropy:hover {
+  box-shadow: inset 0 0 0 1px transparent,
+    0 clamp(32px, 4.65vw, 67px) clamp(48px, 6.95vw, 100px) color-mix(in srgb, var(--navy) 26%, transparent) !important;
+}
+/* Наведённая карточка чуть больше — как карточки услуг (E13). Владелец 11.12.2026: «по ховеру плашки чуть увеличиваются
+   в размере, и когда убираем — обратно втягиваются… это и в блоке о компании». +2 %, 0.3 с ease, вместе с тенью. */
+.facts .facts__mission, .facts .facts__philanthropy { transition: box-shadow 0.3s ease, scale 0.3s ease !important; }
+.facts .facts__mission:hover, .facts .facts__philanthropy:hover { scale: 1.02; }

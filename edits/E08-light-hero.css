@@ -1,0 +1,67 @@
+/* E08 · Вторая версия хиро — светлая, как у Mandala, с переключателем «Тёмная · Светлая»
+   Просьба владельца 11.12.2026: «добавь вторую версию и переключалку куда-то, чтоб фоновое видео было с белым наложением,
+   как на Мандале, поверх видео, а текст стал тёмным», затем «чтоб переход ещё был в белый фон от видео, тоже как там» —
+   «градиентом плавным».
+   Снято с mandala.framer.website 11.12.2026: хиро — белый фон, контейнер видео с opacity 0.2, над ним маска
+   linear-gradient(#000 30%, transparent 75%) — видео целиком до 30% высоты хиро и гаснет к 75%. Текст там #100E0E.
+   Тона текста здесь — свои токены сайта, а не их: заголовок --ink-900, абзацы --ink-600 (так набран светлый хиро сайта).
+   Светлая версия включается классом html.ww-light; его ставит переключатель (E08-light-hero.js). */
+
+.home-hero--cover .home-hero__cover,
+.home-hero--cover .home-hero__grade,
+.home-hero--cover { transition: opacity 0.6s var(--ease-exit), background-color 0.6s var(--ease-exit); }
+.home-hero__title, .home-hero__lede, .hero-corner__title, .hero-corner__lede {
+  transition: color 0.6s var(--ease-exit), text-shadow 0.6s var(--ease-exit) !important;
+}
+
+html.ww-light .home-hero--cover { background-color: #fff !important; }
+html.ww-light .home-hero--cover .home-hero__cover {
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 75%);
+  mask-image: linear-gradient(#000 30%, transparent 75%);
+}
+html.ww-light .home-hero--cover .home-hero__grade { opacity: 0; }
+/* Фото дюны, которое E01 прячет атрибутом hidden, стиль класса перебивает (display), и под непрозрачным видео этого не
+   видно. Под видео на 0.2 фото проступало вместе с фигуркой человека — прячется явно. */
+.home-hero__cover[hidden] { display: none !important; }
+html.ww-light .home-hero--cover,
+html.ww-light .home-hero--cover .home-hero__cover,
+html.ww-light .home-hero--cover .home-hero__grade { transition-timing-function: var(--ease-enter); }
+
+/* текст хиро */
+html.ww-light .home-hero--cover .home-hero__title { color: var(--ink-900) !important; text-shadow: none !important; }
+html.ww-light .home-hero--cover .home-hero__title em { color: var(--ink-900) !important; }
+html.ww-light .home-hero--cover .home-hero__lede { color: var(--ink-600) !important; }
+html.ww-light .home-hero--cover .hero-corner__title { color: var(--ink-900) !important; }
+html.ww-light .home-hero--cover .hero-corner__lede { color: var(--ink-600) !important; }
+html.ww-light .home-hero__title, html.ww-light .home-hero__lede,
+html.ww-light .hero-corner__title, html.ww-light .hero-corner__lede { transition-timing-function: var(--ease-enter) !important; }
+
+/* кнопки хиро: залитая — тёмная с белой надписью, контурная — тёмный контур и надпись */
+html.ww-light .home-hero .wbHeroBtn--fill.wbBtn {
+  --wb-fill: var(--ink-900) !important; --wb-lab: #fff !important; --wb-hv: var(--ink-900) !important;
+}
+html.ww-light .home-hero .wbHeroBtn--out.wbBtn {
+  --wb-fill: var(--ink-900) !important; --wb-lab: var(--ink-900) !important; --wb-hv: #fff !important;
+}
+
+/* шапка над светлым хиро: тёмный текст, логотип и «Client login» — как на белой плашке после прокрутки */
+html.ww-light .site-header { color: var(--ink-900) !important; }
+html.ww-light .site-header .site-header__login.wbBtn {
+  --wb-lab: var(--ink-900) !important; --wb-fill: var(--ink-900) !important; --wb-hv: #fff !important;
+}
+
+/* переключатель версий */
+#ww-theme {
+  position: fixed; right: 12px; bottom: 12px; z-index: 9999;
+  display: flex; gap: 2px; padding: 3px;
+  font: 500 12px/1 system-ui, sans-serif;
+  background: #fff; color: #111; border-radius: 999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+#ww-theme button {
+  border: 0; margin: 0; cursor: pointer; font: inherit; color: inherit;
+  padding: 8px 14px; border-radius: 999px; background: transparent;
+  transition: background-color 0.3s var(--ease-exit), color 0.3s var(--ease-exit);
+}
+#ww-theme button[aria-pressed="true"] { background: #111; color: #fff; transition-timing-function: var(--ease-enter); }

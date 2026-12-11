@@ -1,0 +1,230 @@
+/* E03 · Кнопки круглые, ховеры с анимацией как на LM; в меню шапки — перекат надписи
+   Просьба владельца 10.12.2026: «ховеры на кнопках, а сами кнопки круглые». Механика — правка E12 копии lovemobile.com
+   (кнопка appbooster cta-button): при наведении заливка сжимается до 90 % × 80 % и гаснет за 0.45 с, проступает контур
+   1.6 px, надпись уезжает вверх на 70 %, сжимаясь до 0.9 и угасая, а её копия поднимается снизу за 0.35 с.
+   Контурные — в покое контур 1.6 px в цвет надписи, без заливки; при наведении заливка цвета надписи проявляется из
+   90 % × 80 %, надпись перекатывается в контрастную (белая надпись → navy, тёмная → белая).
+   Где: «Explore our solutions» и «Talk to us» в хиро (были ссылками с линией сверху; владелец 10.12.2026: «это тоже две
+   кнопки, только одна залитая белая с тёмным шрифтом, а вторая просто белый контур с белым шрифтом»), «Client login» в шапке и в бургер-меню на телефоне, «About us», «Learn more», «All insights», «Talk to us», «About the company», стрелки ленты
+   новостей, «Accept» и «Reject» в окне согласия. Пункты меню шапки — только перекат надписи.
+   Было: углы 3 px; ховер — подъём на 2 px или смена фона (.btn), прозрачность 0.8 → 1 (Client login, меню);
+   у стрелок ленты — заливка 6 % и обводка вместе.
+   Стало: углы 999 px (пилюля). Карточки (hero-corner, статьи) не трогаются — это не кнопки.
+   Кривые — пара владельца: наведение по --ease-enter, уход по --ease-exit. Фокус с клавиатуры — как наведение.
+   В исходнике: компонент кнопки рендерит слой заливки и надпись дважды; разметку в копии добавляет E03-round-buttons-hover.js. */
+.wbBtn {
+  --wb-in: var(--ease-enter, cubic-bezier(0.72, 0, 0, 1));
+  --wb-out: var(--ease-exit, cubic-bezier(1, 0, 0.28, 1));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--wb-lab) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: inset 0 0 0 1.6px transparent !important;
+  transition: box-shadow 0.45s var(--wb-out), color 0.35s var(--wb-out) !important;
+}
+.wbBtn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--wb-fill);
+  transition: transform 0.45s var(--wb-out), opacity 0.4s var(--wb-out);
+}
+.wbBtn__text { position: relative; display: inline-grid; overflow: hidden; vertical-align: top; }
+.wbBtn__o, .wbBtn__c {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 0.35s var(--wb-out), opacity 0.35s var(--wb-out);
+}
+.wbBtn__o { color: var(--wb-lab); }
+.wbBtn__c { color: var(--wb-hv); opacity: 0; transform: translateY(70%) scale(0.9); }
+/* Блок трансфера — одна ссылка, кнопка в нём — span. Ховер — только на самой кнопке (владелец 11.12.2026: «у трансфера ховер
+   только когда на кнопке, а не на всём блоке»); было: .hero-corner:hover подсвечивал кнопку с любого места блока.
+   Фокус блока с клавиатуры по-прежнему подсвечивает кнопку. */
+.wbBtn:hover, .wbBtn:focus-visible, .hero-corner:focus-visible .wbBtn {
+  box-shadow: inset 0 0 0 1.6px var(--wb-fill) !important;
+  color: var(--wb-hv) !important;
+  transition-timing-function: var(--wb-in) !important;
+}
+.wbBtn:hover .wbBtn__fill, .wbBtn:focus-visible .wbBtn__fill, .hero-corner:focus-visible .wbBtn .wbBtn__fill {
+  opacity: 0; transform: scaleY(0.8) scaleX(0.9); transition-timing-function: var(--wb-in);
+}
+.wbBtn:hover .wbBtn__o, .wbBtn:focus-visible .wbBtn__o, .hero-corner:focus-visible .wbBtn .wbBtn__o {
+  opacity: 0; transform: translateY(-70%) scale(0.9); transition-timing-function: var(--wb-in);
+}
+.wbBtn:hover .wbBtn__c, .wbBtn:focus-visible .wbBtn__c, .hero-corner:focus-visible .wbBtn .wbBtn__c {
+  opacity: 1; transform: none; transition-timing-function: var(--wb-in);
+}
+/* Контурные: контур в цвет надписи в покое, заливка цвета надписи при наведении */
+.wbBtn--out { box-shadow: inset 0 0 0 1.6px var(--wb-lab) !important; }
+.wbBtn--out .wbBtn__fill { opacity: 0; transform: scaleY(0.8) scaleX(0.9); }
+.wbBtn--out:hover .wbBtn__fill, .wbBtn--out:focus-visible .wbBtn__fill { opacity: 1; transform: none; }
+.wbBtn--out:hover, .wbBtn--out:focus-visible { box-shadow: inset 0 0 0 1.6px var(--wb-lab) !important; }
+.wbBtn[disabled] { opacity: 0.35 !important; pointer-events: none; }
+/* Пункты меню шапки: перекат надписи и тихая подложка.
+   Владелец 10.12.2026: «ховер на меню сверху тоже, сделай в виде анимации по типу как у кнопок, но менее назойливую».
+   Механика кнопки, приглушённая: за пунктом проявляется пилюля из 90 % × 80 % — не заливка, а тон в цвет надписи на 10 %
+   (белый над видео, ink-900 на белой плашке); надпись перекатывается в ту же, без смены цвета. Подчёркивание текущего
+   пункта остаётся. */
+.wbNav { display: inline-block; position: relative; isolation: isolate; }
+.wbNav::before {
+  content: "";
+  position: absolute;
+  inset: -0.1rem -0.75rem;
+  z-index: -1;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  opacity: 0;
+  /* Энергичнее (владелец 10.12.2026: «прозрачная плашка ховер меню чуть энергичнее показывается и убирается»):
+     было — из 90 % × 80 %, выезд 0.45 с, уход 0.45 с; стало — из 75 % × 50 %, выезд 0.3 с, уход 0.22 с. Кривые те же. */
+  transform: scaleY(0.5) scaleX(0.75);
+  transition: transform 0.22s var(--ease-exit, cubic-bezier(1, 0, 0.28, 1)), opacity 0.22s var(--ease-exit, cubic-bezier(1, 0, 0.28, 1));
+}
+.wbNav:hover::before, .wbNav:focus-visible::before {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.3s var(--ease-enter, cubic-bezier(0.72, 0, 0, 1)), opacity 0.2s var(--ease-enter, cubic-bezier(0.72, 0, 0, 1));
+}
+/* На белой колбаске пилюля бледнее в 1.5 раза: 10 % / 1.5 = 6.7 % в цвет надписи. Владелец 10.12.2026: «когда подложка
+   белая, фон ховера ещё бледнее, раза в 1.5». Над видео — по-прежнему 10 %. */
+.site-header.is-scrolled .wbNav::before { background: color-mix(in srgb, currentColor 6.7%, transparent); }
+.wbNav .wbBtn__o, .wbNav .wbBtn__c { color: inherit; }
+.wbNav:hover .wbBtn__o, .wbNav:focus-visible .wbBtn__o {
+  opacity: 0; transform: translateY(-70%) scale(0.9); transition-timing-function: var(--wb-in, cubic-bezier(0.72, 0, 0, 1));
+}
+.wbNav:hover .wbBtn__c, .wbNav:focus-visible .wbBtn__c {
+  opacity: 1; transform: none; transition-timing-function: var(--wb-in, cubic-bezier(0.72, 0, 0, 1));
+}
+/* Стрелка в кнопке (просьба владельца 10.12.2026: «стрелки тоже анимационные: она как бы уезжает одного цвета вправо
+   и приезжает другая слева»). Прежняя стрелка в цвете надписи уезжает за край по направлению стрелки и гаснет, копия в
+   цвете наведения въезжает с другой стороны — 0.35 с, как перекат надписи. У «назад» ленты новостей — зеркально.
+   Где: «About us», «Learn more», стрелки ленты новостей. */
+.wbArrow { display: inline-grid; overflow: hidden; vertical-align: middle; }
+/* Линия стрелки — той же толщины, что обводка кнопки, 1.6 px на экране. Владелец 11.12.2026: «а толщина стрелки равна
+   толщине бордера кнопки? если нет, то приведи стрелку к ней». Было: линия 1.6 в сетке 24 при выводе 16 — 1.07 px
+   (у круглых кнопок новостей 1.7 при 18 — 1.28 px). non-scaling-stroke держит толщину в пикселях экрана при любом
+   размере стрелки. */
+.wbArrow svg, .wbArrow svg * { vector-effect: non-scaling-stroke; stroke-width: 1.6px !important; }
+.wbArrow__o, .wbArrow__c {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 0.35s var(--wb-out), opacity 0.35s var(--wb-out);
+}
+.wbArrow__o { color: var(--wb-lab); }
+.wbArrow__c { color: var(--wb-hv); opacity: 0; transform: translateX(calc(-100% * var(--wb-dir, 1))); }
+.wbBtn:hover .wbArrow__o, .wbBtn:focus-visible .wbArrow__o, .hero-corner:focus-visible .wbBtn .wbArrow__o {
+  opacity: 0; transform: translateX(calc(100% * var(--wb-dir, 1))); transition-timing-function: var(--wb-in);
+}
+.wbBtn:hover .wbArrow__c, .wbBtn:focus-visible .wbArrow__c, .hero-corner:focus-visible .wbBtn .wbArrow__c {
+  opacity: 1; transform: none; transition-timing-function: var(--wb-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wbBtn__fill, .wbBtn__o, .wbBtn__c, .wbArrow__o, .wbArrow__c { transition-duration: 0.01s; }
+}
+
+/* Ссылки хиро как кнопки: размер и набор — как у .btn сайта («Talk to us» внизу страницы): отступы .9rem 2rem,
+   0.9rem Medium, разрядка .04em, без капса. Было: капс 0.72rem SemiBold, разрядка .16em, линия сверху, стрелка «→» текстом. */
+.wbHeroBtn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.6rem !important;
+  padding: 0.9rem 2rem !important;
+  border: 1px solid transparent !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+}
+/* пока скрипт снимает цвета, переходы сайта выключены — иначе читается цвет посреди анимации */
+.wbHeroBtn:not(.wbBtn) { transition: none !important; }
+.wbHeroBtn::after { content: none !important; }
+.wbHeroBtn--fill:not(.wbBtn) { background: #fff !important; color: var(--ink-900) !important; }
+.wbHeroBtn--out:not(.wbBtn) { background: transparent !important; color: #fff !important; }
+/* Две кнопки хиро стоят ближе. Владелец 10.12.2026: «две кнопки под заголовком пусть будут сильно ближе, чем сейчас,
+   16 или 20 px». Взято 16 — шаг лестницы 8/16/32. Было 48 (column-gap у .home-hero__actions). */
+.home-hero__actions:has(.wbHeroBtn) { column-gap: 16px !important; }
+/* Под пунктами меню полосок нет. Владелец 10.12.2026: «под меню убрать полоски». Было: у текущего пункта (Home)
+   подчёркивание 1 px в цвет надписи. Текущий пункт по-прежнему отличается полной непрозрачностью (у остальных 0.78). */
+.site-header__link { border-bottom-color: transparent !important; }
+/* Кнопка блока трансфера отвечает на наведение на весь блок: блок — одна ссылка (заголовок, подпись, кнопка). */
+
+/* Принцип сайта: наведённый пункт меню яркий, остальные бледнеют. Владелец 10.12.2026: «на всём сайте принцип: когда
+   ховер наводит на один из пунктов меню, то остальные сереют или бледнеют, а этот становится яркий».
+   Где: верхнее меню (About остаётся ярким, пока открыт его список), выпадающий список About, меню в бургере, меню подвала.
+   Было: пункты 0.78 (текущий 1), в списке About 0.8, при наведении менялся только наведённый.
+   Стало: при наведении на любой пункт списка остальные — 0.6, наведённый — 1; без наведения всё как было.
+   Переход 0.3 с: гаснут по кривой ухода, загораются по кривой выезда. */
+/* Плавность — как у меню appbooster.com (замер 11.12.2026: opacity 0.5 s, обычный ease, в обе стороны). Владелец:
+   «бледнение плавное и проявление тоже, а то сейчас дёргается». Дёргалось по двум причинам: кривые с рывком и зазор между
+   пунктами — пока курсор его пересекал, не наведено было ничего, и все пункты на миг загорались. Возврат в покой теперь с
+   задержкой 0.12 с: зазор курсор проходит быстрее, вспышки нет; гаснут и загораются при наведении — сразу. */
+.site-header__link, .site-header__sublink, .site-header__mlink, .site-footer__nav a {
+  transition: opacity 0.5s ease 0.12s, color 0.3s ease !important;
+}
+/* Гаснут только остальные: правило «все 0.4, наведённый 1» проигрывало по специфичности, и гас и наведённый. */
+/* Верхнее меню — до 20 %, как меню подвала. Владелец 11.12.2026: «остальные блоки, как в футере, бледнеют». */
+.site-header__nav:has(> .site-header__link:hover, > .site-header__group:hover) > .site-header__link:not(:hover),
+.site-header__nav:has(> .site-header__link:hover, > .site-header__group:hover) > .site-header__group:not(:hover) > .site-header__link {
+  opacity: 0.2 !important;
+  transition: opacity 0.5s ease 0s, color 0.3s ease !important;
+}
+.site-header__sub:has(.site-header__sublink:hover) .site-header__sublink:not(:hover),
+.site-header__panel:has(.site-header__mlink:hover) .site-header__mlink:not(:hover),
+.site-footer__nav:has(a:hover) a:not(:hover) {
+  transition: opacity 0.5s ease 0s, color 0.3s ease !important;
+  opacity: 0.6 !important;  /* «бледнеют немного»; 0.25 — «остальных не видно стало»; жалоба «не ярче» при 0.4 была из-за ошибки специфичности (гас и наведённый) */
+}
+.site-header__nav > .site-header__link:hover,
+.site-header__group:hover > .site-header__link,
+.site-header__sub .site-header__sublink:hover,
+.site-header__panel .site-header__mlink:hover,
+.site-footer__nav a:hover {
+  opacity: 1 !important;
+  transition: opacity 0.5s ease 0s, color 0.3s ease !important;
+}
+
+/* Бывшие ссылки капсом с линией (см. E03-round-buttons-hover.js): кнопка по ширине надписи, без линии сверху. */
+.wbLinkBtn { width: auto !important; align-self: flex-start; justify-self: start; border-top: 0 !important; }
+
+/* Кнопка «Transfer your portfolio to us» в карточках услуг (скрипт E03, 11.12.2026). Была прозрачная ссылка на всю
+   карточку (inset 0) с надписью только при наведении. Справа внизу, где стояла стрелка, кнопка в 289 px наезжала на текст
+   в двух карточках из трёх (−11 px), поэтому она стоит в потоке под текстом карточки, через 32 (шаг между блоками), у левого
+   края колонки, как кнопки остальных блоков. Наведение и белая подложка карточки (E13) остаются. */
+.puzzle-wrap .puzzle__go.wbCardBtn {
+  position: relative !important;
+  inset: auto !important;
+  justify-self: start;
+  margin-top: 22px;   /* + 10 нижнего отступа сноски = 32 видимых */
+  justify-content: center;
+}
+/* Меню шапки без пилюли. Владелец 11.12.2026: «давай меню без плашки бледной делать, при ховере пусть шрифт становится
+   жирнее и тёмный, а остальные блоки, как в футере, бледнеют».
+   - пилюли нет;
+   - наведённый пункт — без приглушения (сайт держит неактивные на 78 %) и жирнее: перекатом въезжает та же надпись
+     начертанием 700. Обе надписи лежат в одной клетке, клетка шириной с жирную — соседи при наведении не сдвигаются;
+   - остальные пункты гаснут до 20 %, как меню подвала (E12) — правило гашения выше, в блоке «остальные бледнеют». */
+.wbNav::before { display: none !important; }
+.wbNav .wbBtn__text { justify-items: center; }
+.wbNav .wbBtn__c { font-weight: 700; }
+.wbNav:hover, .wbNav:focus-visible { opacity: 1 !important; }
+/* Меню шапки шире и стрелка About ровнее. Владелец 11.12.2026: «меню можно чуть расширить между разделами, а стрелку
+   толщиной как шрифт и в центре по высоте About».
+   - шаг между пунктами: было clamp(0.75rem, 1.8vw, 1.5rem) — на 1440 это 24; стало clamp(1rem, 2.2vw, 2rem) — 32;
+   - стрелка: линия 1 px на 55 % → толщина штриха букв (Figtree 500 ≈ 0.1 em) в цвет надписи; центр уголка — на середине
+     высоты прописных (сдвиг подобран замером, см. README). */
+@media (min-width: 901px) {
+  .site-header__nav { gap: clamp(1rem, 2.2vw, 2rem) !important; }
+}
+.site-header__link--parent::after {
+  width: 0.36em !important; height: 0.36em !important;
+  border-right-width: 0.1em !important; border-bottom-width: 0.1em !important;
+  opacity: 1 !important;
+  vertical-align: middle;
+  transform: translateY(var(--wwChevY, -0.2em)) rotate(45deg) !important;
+}

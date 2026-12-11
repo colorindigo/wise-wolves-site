@@ -1,0 +1,18 @@
+/* E19 · Блок Risk warning под карточками услуг — компактнее и без линии сверху
+   Владелец 11.12.2026: «как-то компактнее и без полочки, и кнопка с анимацией, как везде».
+   Было: линия 1 px --line над блоком и 20 px до заголовка, 61 px воздуха снизу; «Risk notice →» — мелкая ссылка 11.8 px
+   с линией снизу.
+   Стало: линии нет, заголовок блока стоит сразу; снизу 32–48 px; «Risk notice» — контурная круглая кнопка с перекатом
+   надписи и стрелкой, как «Client login» (кнопку делает скрипт E03, класс wbRiskBtn); строка заголовка выровнена по
+   центру кнопки, до текста — 16 (шаг группы). Текст и копия не менялись. */
+.risknote .risknote__body { border-top: 0 !important; padding-top: 0 !important; row-gap: 16px !important; }
+.risknote .risknote__head { align-items: center; }
+.risknote { padding-bottom: clamp(32px, 4vw, 48px) !important; }
+.risknote .wbRiskBtn { align-self: center; }
+/* Видимость двух копий ссылки — как у сайта: на широком экране кнопка в строке заголовка, нижняя скрыта; до 899 px —
+   наоборот, нижняя появляется только у раскрытого блока. Класс кнопки (inline-flex !important) иначе показывал обе. */
+.risknote .risknote__more--foot.wbBtn { display: none !important; }
+@media (max-width: 899px) {
+  .risknote .risknote__head .risknote__more.wbBtn { display: none !important; }
+  .risknote.is-open .risknote__more--foot.wbBtn { display: inline-flex !important; justify-self: start; }
+}

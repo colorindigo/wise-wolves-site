@@ -1,0 +1,44 @@
+/* E15 · Блок Insights на белом. Владелец 11.12.2026: «этот блок делаем в карточках строков бледных на белом фоне, превью
+   делаем скетчами карандашом с уменьшением детализации, а по ховеру она делается цветная, и фото если это фото».
+   Было: фон блока — тёмный градиент сайта (--field-dark), белые карточки без края, радиус 3, на наведении тень.
+   Стало:
+   - фон блока белый, заголовок и кнопки чернилами (--ink-900) — те же переменные кнопок E03, что в светлом хиро E08;
+   - карточка без заливки поверх белого, край — бледная обводка --line (заливка равна фону — обводка и есть край);
+     углы 24 сквирклом, как карточки услуг E13 (у них 32; 24 — их телефонная ступень, карточка новости меньше);
+   - превью — карандашный скетч (лежит поверх фото, подключает E15-insights-sketch.js); на наведении скетч гаснет и
+     открывается фото в цвете; переход 0.5 с ease, как ховер карточек услуг (владелец: кривые на ховере «дёргаются»);
+   - тени на наведении нет: карточку отделяет обводка, на белом тень была бы второй краем. */
+.newsroom.newsroom { background: #fff !important; color: var(--ink-900); }
+.newsroom .newsroom__title { color: var(--ink-900) !important; }
+.newsroom .newsroom__lede { color: var(--ink-600) !important; }
+/* E03 пишет тона прямо на кнопку (style), поэтому переопределение — на самих кнопках. */
+.newsroom .wbBtn {
+  --wb-lab: var(--ink-900) !important;
+  --wb-fill: var(--ink-900) !important;
+  --wb-hv: #fff !important;
+}
+.newsroom .newsroom__ctrl { border: 0 !important; background: transparent !important; }
+
+.newsroom .article__link {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+  border-radius: 24px !important; corner-shape: squircle;
+  transition: none !important;
+}
+.newsroom .article__link:hover { box-shadow: inset 0 0 0 1px var(--line) !important; transform: none !important; }
+/* Обложка — плашка внутри карточки с теми же углами сверху; край карточки рисуется поверх неё (::after), иначе
+   картинка закрыла бы обводку сверху и по бокам. */
+.newsroom .article__link { position: relative; }
+.newsroom .article__link::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-radius: inherit; corner-shape: squircle; box-shadow: inset 0 0 0 1px var(--line);
+}
+.newsroom .article__cover { background: #fff !important; }
+.newsroom .article__cover img { transition: opacity 0.5s ease; }
+.newsroom .article__cover .wwSketch { z-index: 1; background: #fff; }
+.newsroom .article__link:hover .wwSketch,
+.newsroom .article__link:focus-visible .wwSketch { opacity: 0; }
+@media (hover: none) { .newsroom .article__cover .wwSketch { display: none; } }
+/* Лента карточек прокручивается только вбок: вертикальная прокрутка у неё запрещена, иначе колесо над лентой двигало
+   бы её содержимое вверх-вниз вместо страницы (владелец 11.12.2026: «при скролле блок куда-то ездит»). */
+.newsroom .newsroom__rail { overflow-y: hidden !important; }

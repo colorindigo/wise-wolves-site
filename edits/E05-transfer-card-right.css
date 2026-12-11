@@ -1,0 +1,62 @@
+/* E05 · Хиро как у Mandala: блок трансфера справа внизу, главный блок — по центру по вертикали
+   Просьбы владельца 10.12.2026: «про портфолио трансфер убрать снизу и поставить его справа внизу как на мандале»;
+   «а главный блок сделать центрировано по вертикали после этого, с кнопками»; затем «про трансфер сказал сделать по
+   расположению — как в мандале заголовок, подпись и скруглённая кнопка с ховером», «без плашки».
+   Было: стеклянная карточка (белая 72 %, размытие 16, обводка, тень, углы 12) под кнопками хиро; внутри заголовок,
+   подпись и «START YOUR TRANSFER →» капсом над линией.
+   Стало: без плашки — заголовок и подпись прямо на видео, белые, под ними круглая белая кнопка «Start your transfer»
+   со стрелкой (как «Explore our solutions», ховер из E03; наводится весь блок). От 1024 px блок стоит у правого края
+   колонки контента, выровнен вправо, низ — по низу большого заголовка; заголовок, абзац и кнопки слева — по центру хиро
+   по вертикали. От 1024 главный блок по центру; блок трансфера справа от заголовка — от 1300, уже — под кнопками, по левому краю. */
+.hero-corner {
+  width: auto !important;
+  max-width: 24rem;
+  gap: 0.5rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  transform: none !important;
+  justify-items: start;
+}
+.hero-corner__title { color: #fff; }
+.hero-corner__lede { color: var(--mist) !important; }  /* тон абзаца хиро слева */
+.hero-corner__go { margin-top: 1rem !important; }
+@media (min-width: 1024px) {
+  .home-hero { align-items: stretch !important; }
+  .home-hero__inner { align-content: center !important; padding-bottom: 0 !important; }
+}
+/* Справа блок стоит от 1200: на 1024 и 1100 его подпись подходит к абзацу хиро на 9 px. Уже 1200 — под кнопками,
+   по левому краю. */
+@media (min-width: 1200px) {
+  /* Низ блока (низ его кнопки) — по низу кнопок хиро слева. Владелец 10.12.2026: «трансфер выровняй по концу у заголовка
+     большого», затем скриншот с красной линией по низу «Explore our solutions» через блок — «вот так вот».
+     Столбец хиро — сетка: заголовок, абзац и кнопки во всю ширину; блок справа на рядах 1–3, прижат к низу ряда кнопок.
+     Высоту столбца он не меняет, поэтому центр главного блока не сдвигается. */
+  .home-hero__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .home-hero__copy > * { grid-column: 1 / -1; }
+  .home-hero__title { grid-row: 1; }
+  .home-hero__lede { grid-row: 2; }
+  .home-hero__actions { grid-row: 3; }
+  .hero-corner {
+    grid-column: 2 !important;
+    grid-row: 1 / 4;
+    align-self: end;
+    justify-self: end;
+    margin: 0 !important;
+    text-align: right;
+    justify-items: end;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Ссылка — только кнопка. Владелец 11.12.2026: «только кнопка» (после «ховер только когда на кнопке»). Весь блок — один
+   <a>, кнопка в нём — span; заголовок и подпись больше не ловят курсор и клик, кнопка ловит и открывает ту же ссылку.
+   Фокус с клавиатуры по-прежнему на всём блоке. */
+.hero-corner { pointer-events: none !important; }
+.hero-corner__go { pointer-events: auto !important; }

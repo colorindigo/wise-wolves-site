@@ -1,0 +1,27 @@
+/* E20 · Ready to talk: светлый, как светлое хиро главной (E08) — белый фон, видео под белым наложением, текст тёмный
+   Владелец 11.12.2026: сначала «давай попробуем инверсию, чтоб прям чёрный был» (инверсия у него не сработала), затем
+   «ок, давай белую, как на главной, а текст чёрный».
+   Было (E18): видео тёмного хиро во всю силу, поверх затемнение хиро, текст и кнопки белые.
+   Стало — ровно как html.ww-light у хиро: фон #fff, видео на 0.2, затемнения нет; заголовок --ink-900, абзац --ink-600;
+   «Talk to us» залита --ink-900 с белой надписью, «About the company» — контур и надпись --ink-900. Маски, которой хиро
+   гасит видео книзу, здесь нет: полоса невысокая, видео бледное по всей площади. Работает поверх E18. */
+.cta-band.wwCta { background: #fff !important; }
+.cta-band.wwCta video.wwCtaBg { opacity: 0.2; }
+.cta-band.wwCta .home-hero__grade.wwCtaBg { opacity: 0 !important; }
+.cta-band.wwCta .cta-band__title { color: var(--ink-900) !important; }
+.cta-band.wwCta .cta-band__body { color: var(--ink-600) !important; }
+.cta-band.wwCta .btn--primary.wbBtn {
+  --wb-fill: var(--ink-900) !important; --wb-lab: #fff !important; --wb-hv: var(--ink-900) !important;
+}
+.cta-band.wwCta .btn--ghost.wbBtn {
+  --wb-fill: var(--ink-900) !important; --wb-lab: var(--ink-900) !important; --wb-hv: #fff !important;
+}
+/* Лёгкая синева поверх белого с видео — чтобы блок отличался от белых секций. Владелец 11.12.2026: «можно чуть синего дать,
+   процентов 5, чтоб отличался от белого, прям поверх анимации с белым». --navy на 5 %, над видео, под текстом. */
+.cta-band.wwCta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--navy) 5%, transparent);
+}
+/* Линии между блоком и подвалом нет. Владелец 11.12.2026: «убери тут бордер горизонтальный, блок и так отличается цветом».
+   Было: верхняя граница подвала 1px --line. */
+body:has(.cta-band.wwCta) .site-footer { border-top: 0 !important; }

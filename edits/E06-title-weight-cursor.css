@@ -1,0 +1,18 @@
+/* E06 · Буквы крупных заголовков толстеют под курсором — см. E06-title-weight-cursor.js.
+   Слово держится целым (буквы внутри — отдельные span, перенос строки только между словами);
+   обводка в цвет буквы, её толщину задаёт скрипт. */
+/* слово — строчный span без переноса внутри (не inline-block: между такими блоками строка рвётся даже на неразрывном
+   пробеле, а склейка «and one» в E09 должна держаться) */
+.wwW__word { display: inline; white-space: nowrap; }
+.wwW { -webkit-text-stroke: 0 currentColor; paint-order: stroke fill; position: relative; }
+.wwThin { filter: url(#wwThin); }
+
+/* Фраза «Capital has to be…»: слова «grown», «handed» и «Everything else follows.» были залиты градиентом
+   (background-clip: text, заливка букв прозрачная) — обводка утолщения ложилась поверх градиента тёмным краем.
+   Владелец 11.12.2026: «тут градиенты все убери, просто покрась некоторые слова другим цветом, чтоб было нормально,
+   становилось жирным». Слова те же, цвет сплошной — --steel-500, которым эти слова и были без градиента. */
+html .phil__title em:last-of-type {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--steel-500) !important;
+}

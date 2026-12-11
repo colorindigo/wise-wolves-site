@@ -1,0 +1,56 @@
+/* E09 · Светлая версия: под хиро — фраза и цифры одной секцией, как на titan.com
+   Просьбы владельца 11.12.2026: «этот блок (250+ · €350M+ · 10+) на белом фоне теперь делаем сразу после хиро, а блок,
+   который ещё ниже, — там фон убираем и делаем белым»; «вернее, объединяем так, как на https://www.titan.com/»;
+   «основание тоже года пиши, как там, чтоб было больше цифр, а не 3».
+   Снято с titan.com 11.12.2026 (окно 1024): фраза h2 48/66 по левому краю; через 72 — ряд цифр 48/66, подписи 16/20
+   серым, без разделителей; кнопка и сноска под рядом — у нас в этих блоках их нет, не добавлены.
+   Что сделано (только html.ww-light, тёмная версия как была):
+   - секция .philosophy («Capital has to be preserved…», сразу после хиро): фон — белый (был градиент с линиями и
+     блик), высота по содержимому (была 100svh), текст по левому краю, фраза — сплошным абзацем 48 (были 4 строки по 66
+     по центру);
+   - ряд цифр из секции facts (250+ · €350M+ · 10+) и год из её верхнего ряда (2016 · First company of the group founded)
+     переезжают в эту секцию под абзац — 4 колонки, 2016 последним, как «2017 Founded» у Titan. Копия дословно.
+   Переезд делает E09-statement-figures.js; при переключении на тёмную всё возвращается на место. */
+
+html.ww-light .philosophy {
+  background: #fff !important;
+  min-height: 0 !important;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 8vw, 7.5rem) !important;
+}
+html.ww-light .philosophy .phil__glow { display: none !important; }
+html.ww-light .phil__stage { justify-items: start !important; text-align: left !important; }
+html.ww-light .phil__title, html.ww-light .phil__body { text-align: left !important; }
+
+@media (min-width: 701px) {
+  html.ww-light .phil__title { font-size: clamp(2rem, 3.4vw, 3rem) !important; line-height: 1.375 !important; letter-spacing: -0.02em !important; }
+  html.ww-light .phil__title .phil__line { display: inline !important; line-height: inherit !important; }
+}
+
+/* ряд цифр */
+html.ww-light .phil__stage .wwFig {
+  width: 100%;
+  margin: clamp(1rem, 3vw, 3rem) 0 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 2rem !important;
+  text-align: left;
+}
+@media (min-width: 760px) {
+  html.ww-light .phil__stage .wwFig { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+html.ww-light .phil__stage .wwFig .facts__top-item { border: 0 !important; padding: 0 !important; }
+html.ww-light .phil__stage .wwFig .facts__figure {
+  color: var(--ink-900) !important;
+  font-size: clamp(2rem, 3.4vw, 3rem) !important;
+}
+html.ww-light .phil__stage .wwFig .facts__label { color: var(--ink-600) !important; margin-top: 0.5rem !important; font-size: 1rem !important; }
+
+/* цифры проявляются вместе с абзацем секции, чуть позже него — по кривой входа */
+html.ww-light .is-armed .wwFig { opacity: 0; transform: translateY(14px); }
+html.ww-light .is-lit .wwFig {
+  opacity: 1; transform: none;
+  transition: opacity 1s var(--ease-enter) 1.4s, transform 1s var(--ease-enter) 1.4s;
+}
+
+/* верхний ряд facts без года: оставшаяся цифра — во всю ширину, а не в узкой второй колонке */
+html.ww-light .facts__top:has(> .facts__top-item:only-child) { grid-template-columns: 1fr !important; }

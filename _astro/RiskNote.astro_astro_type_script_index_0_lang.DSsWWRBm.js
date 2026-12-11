@@ -1,0 +1,1 @@
+document.querySelectorAll(".risknote__toggle").forEach(e=>{e.addEventListener("click",()=>{const t=e.closest(".risknote");if(!t)return;const i=t.classList.toggle("is-open");e.setAttribute("aria-expanded",String(i)),e.setAttribute("aria-label",i?"Hide the full risk warning":"Show the full risk warning")})});

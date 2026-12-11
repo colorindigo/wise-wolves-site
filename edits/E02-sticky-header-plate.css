@@ -1,0 +1,109 @@
+/* E02 · Шапка: плавающая колбаска как у LM, наверху без плашки, при прокрутке — белая плашка с тенью
+   Просьбы владельца 10.12.2026: «меню при скролле как мы делали на LM сайте»; «меню делаем колбаской прям как у LM,
+   а не прилипшей к верху»; «и чисто белой, но с тенью как у LM».
+   Геометрия — шапка копии lovemobile.com (модуль Nho9Fq, правка E11): плашка-пилюля шириной до 1200 px по центру,
+   высота 64, отступы 0 8 0 24, от верха окна 34, кнопка справа высотой 48 — в 8 от края пилюли.
+   Тень — та же, что у LM: одна размытая 0 24px 72px -16px, плотность 26 %; цвет — тон сайта (navy), у LM был свой
+   фиолетовый. Обводки нет.
+   Было: шапка во всю ширину, position: absolute, уезжает со страницей, фона нет никогда, надписи белые.
+   Стало: шапка всегда у верха окна. Пока страница наверху — плашки нет, надписи и логотип белые над видео. При
+   прокрутке больше 8 px проявляется белая пилюля с тенью, надписи, логотип и контур «Client login» темнеют до ink-900.
+   Телефон (до 900 px, где меню — бургер): пилюли нет, как и у LM; плашка при прокрутке — белая полоса во всю ширину
+   с той же тенью; открытое меню — тёмная шапка в тон панели меню.
+   Движение: проявление 0.5 с по cubic-bezier(0.72, 0, 0, 1), уход 0.5 с по cubic-bezier(1, 0, 0.28, 1) — пара кривых
+   владельца. Признак «прокручено» — класс is-scrolled (E02-sticky-header-plate.js). */
+:root {
+  --ease-enter: cubic-bezier(0.72, 0, 0, 1);
+  --ease-exit: cubic-bezier(1, 0, 0.28, 1);
+  --ww-plate-shadow: 0 24px 72px -16px color-mix(in srgb, var(--navy) 26%, transparent);
+}
+.site-header {
+  position: fixed !important;
+  transition: color 0.8s var(--ease-exit), background-color 0.8s var(--ease-exit), box-shadow 0.8s var(--ease-exit);
+}
+/* Проявление — тем же ходом, что исчезновение. Владелец 10.12.2026: «сделай проявление подложки большой под меню более
+   плавное, как её и исчезновение». Было: появление по кривой выезда (0.72, 0, 0, 1) — к середине времени пройдено 90 %,
+   колбаска вспыхивала; исчезновение по кривой ухода (1, 0, 0.28, 1). Стало: в обе стороны по кривой ухода, 0.8 с — «и более плавный переход» (на 0.5 основная смена укладывалась в 0.1 с). */
+.site-header.is-scrolled { color: var(--ink-900); }
+/* контур и надпись «Client login» на белой плашке — ink-900, при наведении заливка ink-900 и белая надпись */
+.site-header.is-scrolled .site-header__login.wbBtn {
+  --wb-lab: var(--ink-900) !important;
+  --wb-fill: var(--ink-900) !important;
+  --wb-hv: #fff !important;
+}
+/* Перекраска «Client login» — вместе с колбаской. Владелец 10.12.2026: «синхронизируй перекрас логина в платформу с бордером,
+   сейчас текст быстрее красится, и это стрёмно, и более плавный переход». Было: надпись (слой .wbBtn__o) без перехода по
+   цвету — мгновенно; обводка 0.45 с. Стало: надпись, её копия и обводка — 0.8 с по кривой ухода, как фон колбаски.
+   Ховер кнопки по-прежнему по кривой выезда. */
+.site-header .site-header__login.wbBtn {
+  transition: box-shadow 0.8s var(--ease-exit), color 0.8s var(--ease-exit) !important;
+}
+.site-header .site-header__login .wbBtn__o, .site-header .site-header__login .wbBtn__c {
+  transition: transform 0.35s var(--ease-exit), opacity 0.35s var(--ease-exit), color 0.8s var(--ease-exit);
+}
+.site-header .site-header__login.wbBtn:hover, .site-header .site-header__login.wbBtn:focus-visible,
+.site-header .site-header__login.wbBtn:hover .wbBtn__o, .site-header .site-header__login.wbBtn:hover .wbBtn__c {
+  transition-timing-function: var(--ease-enter) !important;
+}
+
+@media (min-width: 901px) {
+  .site-header { padding: 34px 10px 0; pointer-events: none; }
+  .site-header__inner {
+    pointer-events: auto;
+    box-sizing: border-box;
+    max-width: 1200px !important;
+    height: 64px;
+    margin-inline: auto;
+    padding: 0 8px 0 24px !important;
+    border-radius: 999px;
+    background-color: transparent;
+    box-shadow: 0 24px 72px -16px transparent;
+    transition: background-color 0.8s var(--ease-exit), box-shadow 0.8s var(--ease-exit);
+  }
+  .site-header.is-scrolled .site-header__inner {
+    background-color: #fff;
+    box-shadow: var(--ww-plate-shadow);
+  }
+  .site-header__login { display: inline-flex !important; align-items: center; height: 48px; padding-inline: 1.5rem !important; }
+}
+
+@media (max-width: 900px) {
+  .site-header { background-color: transparent; box-shadow: 0 24px 72px -16px transparent; }
+  .site-header.is-scrolled { background-color: #fff; box-shadow: var(--ww-plate-shadow); }
+  .site-header.is-open { background-color: #1c242c; color: #fff; box-shadow: none; }
+}
+
+/* Выпадающее меню About — под колбаской, а не внутри неё.
+   Владелец 10.12.2026: «а выпадашка About разваливает всю плашку меню». Было: список висел от низа ссылки (top: 100%)
+   и заходил на 16 px внутрь колбаски квадратной карточкой с обводкой 1 px, углы 3 px, тень --shadow-1.
+   Стало: верх списка — на 8 px ниже колбаски (ссылка стоит в 16.5 от её низа, поэтому сдвиг 24.5 от ссылки), белый,
+   скругление 20 со сглаживанием, тень та же, что у колбаски, обводки нет (заливка уже отделяет от фона — правило 7).
+   Пункты внутри — пилюлями при наведении, как пункты меню. Невидимый мостик над списком держит наведение на зазоре.
+   Появление — 0.3 с по cubic-bezier(0.72, 0, 0, 1), уход по cubic-bezier(1, 0, 0.28, 1). */
+@media (min-width: 901px) {
+  .site-header__sub {
+    top: calc(100% + 24.5px) !important;
+    padding: 8px !important;
+    border: 0 !important;
+    /* 28 = радиус пилюли пункта (40 / 2) + отступ 8: углы списка концентричны пилюлям внутри. Было 20 — слабее пилюль.
+       Владелец 11.12.2026: «дропдаун меню скругление сильнее». */
+    border-radius: 28px !important;
+    corner-shape: superellipse(2);
+    background: #fff !important;
+    box-shadow: var(--ww-plate-shadow) !important;
+    transform: translate(-50%) translateY(-4px) !important;
+    transition: opacity 0.3s var(--ease-exit), transform 0.3s var(--ease-exit), visibility 0s linear 0.3s !important;
+  }
+  .site-header__group:hover .site-header__sub, .site-header__group:focus-within .site-header__sub {
+    transform: translate(-50%) translateY(0) !important;
+    transition: opacity 0.3s var(--ease-enter), transform 0.3s var(--ease-enter), visibility 0s !important;
+  }
+  .site-header__sub::before { content: ""; position: absolute; left: 0; right: 0; top: -24.5px; height: 24.5px; }
+  .site-header__sublink { border-radius: 999px; }
+}
+/* Суперэллипс на всех скруглениях сайта. Владелец 11.12.2026: «скиркл везде не забыть на скруглениях на сайте».
+   Замер 11.12.2026: видимые прямоугольные скругления (карточки, плашки, ячейки — 39 узлов) уже со сглаживанием. Без него
+   оставались баннер cookie (показывается новым посетителям) и ссылка «к содержимому» (видна при Tab) — они здесь.
+   Пилюли и круги (радиус ≥ половины меньшей стороны) остаются круглыми: прямого участка, который сглаживать, у них нет,
+   как и в Figma; суперэллипс сделал бы их концы угловатыми. */
+.consent, .skip-link { corner-shape: superellipse(2); }

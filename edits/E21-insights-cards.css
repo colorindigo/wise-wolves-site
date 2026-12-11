@@ -1,0 +1,58 @@
+/* E21 · Карточки Insights — как карточки услуг: серо-голубой тон, без обводки, на наведении белая с тенью
+   Владелец 11.12.2026: «тут карточки с фоном чуть серым с синим, как на самом верху блока, по ховеру она становится белой
+   и с тенью»; «бордер убираем при этом совсем».
+   Было (E15): карточка без заливки, край — обводка --line 1 px, тени нет.
+   Стало: заливка — покой карточек услуг E13 (`linear-gradient(160deg, #edf2f7, #e1e9f1)`), обводки нет (заливка отделяет
+   карточку от белого фона). На наведении белая заливка проявляется внутренней тенью поверх градиента, под карточкой — тень
+   E13: размер appbooster, цвет меню шапки (navy 26 %); 0.3 с ease, карточка не двигается. Тень ложится поверх соседних
+   карточек. Правка живёт поверх E15 (скетч превью и белый фон блока остаются его).
+   Тень рисует элемент списка (li), а не ссылка: у ссылки overflow: hidden. Ленте снизу добавлено место под тень (у неё
+   overflow по вертикали скрыт), отступ компенсирован отрицательным полем — блок не стал выше. */
+.newsroom .article__link {
+  background: linear-gradient(160deg, #f6f9fb, #f0f4f8) !important;   /* вдвое бледнее тона карточек услуг (#edf2f7 → #e1e9f1 пополам с белым): владелец 11.12.2026 «фон карточек ещё бледнее раза в 2, только в ивентах» */
+  box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0) !important;
+  transition: box-shadow 0.3s ease !important;
+}
+.newsroom .article__link:hover,
+.newsroom .article__link:focus-visible { box-shadow: inset 0 0 0 100vmax #fff !important; }
+.newsroom .article__link::after { box-shadow: none !important; }
+.newsroom .article__cover { background: transparent !important; }
+
+.newsroom .article { position: relative; isolation: isolate; z-index: 1; transition: z-index 0.3s linear; }   /* уход — плавно со 100 до 1, как у карточек услуг (E13) */
+.newsroom .article::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: 24px; corner-shape: squircle;
+  box-shadow: 0 clamp(32px, 4.65vw, 67px) clamp(48px, 6.95vw, 100px) color-mix(in srgb, var(--navy) 26%, transparent);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.newsroom .article:hover, .newsroom .article:focus-within { z-index: 100; transition: z-index 0s; }
+.newsroom .article:hover::before, .newsroom .article:focus-within::before { opacity: 1; }
+.newsroom .newsroom__rail {
+  isolation: isolate;   /* слой 100 наведённой карточки — внутри ленты, ниже шапки */
+  padding-bottom: clamp(88px, 11.6vw, 167px) !important;
+  margin-bottom: calc(8px - clamp(88px, 11.6vw, 167px)) !important;
+}
+@media (hover: none) { .newsroom .article::before { display: none; } }
+
+/* Стрелки ленты — круги высотой с «All insights». Владелец 11.12.2026: «стрелки и круглые, как у кнопки, круглые».
+   Было: пилюли 46 × 34 (отступы 1/6). Стало: круг 54 × 54 — высота кнопки рядом; стрелка по центру. */
+.newsroom .newsroom__ctrl.wbBtn {
+  width: 54px !important; height: 54px !important; min-width: 0 !important;
+  padding: 0 !important; aspect-ratio: 1;
+  display: inline-grid !important; place-items: center;
+  border-radius: 50% !important;
+}
+
+/* Наведённая карточка чуть больше — как карточки услуг (E13). Владелец 11.12.2026: «по ховеру плашки чуть увеличиваются
+   в размере, и когда убираем — обратно втягиваются… это и в эвентах». +2 %, 0.3 с ease, вместе с тенью. Лента обрезает
+   содержимое, поэтому сверху ей добавлено 8 px места (компенсировано отрицательным полем).
+   Лента — во всю ширину окна. Владелец 11.12.2026: «это фрейм на всю длину, чтоб тень не обрезалась и карточки уходили до
+   самого края браузера». Поля контейнера (--gutter) стали внутренними отступами ленты: в покое первая карточка стоит под
+   заголовком, как раньше, а при прокрутке карточки уходят под края окна. */
+.newsroom .article { transition: z-index 0.3s linear, scale 0.3s ease; }
+.newsroom .article:hover, .newsroom .article:focus-within { scale: 1.02; transition: z-index 0s, scale 0.3s ease; }
+.newsroom .newsroom__rail {
+  padding-top: 8px !important; margin-top: -8px !important;
+  padding-inline: var(--gutter) !important; margin-inline: calc(-1 * var(--gutter)) !important;
+  scroll-padding-inline: var(--gutter);
+}
