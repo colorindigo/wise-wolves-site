@@ -1,0 +1,49 @@
+/* E35 · Блок About (см. E35-about-block.js). Прежние заголовок «About us» и карточки скрыты; блок стоит по центру, как
+   «Capital has to be…» (по левому краю). Логотипы — в пустой правой части секции (центр на 71 % ширины), чтобы не ложиться
+   на текст: слоны по центру перекрывали абзац и кнопки. Тон --slate на 50 %, края знака WW уходят в прозрачность. */
+section.facts.wwAboutOn { position: relative; overflow-x: clip; }
+section.facts.wwAboutOn .facts__cards { display: none !important; }
+section.facts.wwAboutOn .facts__inner { position: relative; z-index: 1; }
+.wwAbout { margin-inline: auto; }
+.wwAbout__body { display: grid; gap: 0.6em; justify-items: center; }
+.wwAbout__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+.wwAbout__actions .wbBtn { margin: 0 !important; align-self: auto !important; }
+.wwAbout__notes { display: grid; gap: 0.25rem; justify-items: start; text-align: left; margin-top: -0.75rem; }
+.wwAbout__notes .fine-note { margin: 0 !important; max-width: 60ch; font-size: 0.72rem; line-height: 1.5; color: var(--ink-600); opacity: 0.75; }
+
+.wwAbout__logo {
+  position: absolute; z-index: 0; pointer-events: none; left: 71%; top: 50%; height: auto; overflow: visible;
+  opacity: 0.5;
+}
+/* знак WW — тот же кадр 1920×1080, что был у E23: точка схода в центре секции, края — в прозрачность */
+.wwAbout__logo--ww {
+  width: min(60%, 1000px); aspect-ratio: 16 / 9; translate: -50% calc(-50% + 6.57%);
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%);
+}
+.wwAbout__logo--ww { --wwAbW: 10.4px; }
+.wwAbout__logo--tf { --wwAbW: 1.2px; width: min(42%, 700px); aspect-ratio: 154 / 52; translate: -50% -50%; }
+/* Толщина — в единицах своего кадра (обводка постоянной толщины ломает подрезку: штрихи считаются в пикселях, и линия
+   видна без наведения). WW — 10.4 в кадре 1920, как у E23; слоны — 1.2 в кадре 154 при ширине 42 % против 60 % у WW:
+   10.4 × (60 / 42) × 154 / 1920 ≈ 1.2, на экране та же толщина. */
+.wwAbout__logo path {
+  fill: none; stroke: var(--slate, #9DAAB5); stroke-linecap: round; stroke-linejoin: round;
+  stroke-width: var(--wwAbW);
+  stroke-dasharray: 1 4; stroke-dashoffset: 1.1;
+  transition: none;
+}
+/* вход: дорисовка по кривой входа владельца; выход: толщина в ноль по кривой выхода, линия остаётся дорисованной */
+.wwAbout__logo.is-on path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s var(--ease-enter, cubic-bezier(0.72, 0, 0, 1)) var(--d, 0s),
+              stroke-width 0.5s var(--ease-enter, cubic-bezier(0.72, 0, 0, 1));
+}
+.wwAbout__logo.is-off path {
+  stroke-dashoffset: 0; stroke-width: 0;
+  transition: stroke-width 0.6s var(--ease-exit, cubic-bezier(1, 0, 0.28, 1));
+}
+@media (hover: none) { .wwAbout__logo { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .wwAbout__logo.is-on path { transition: none; }
+  .wwAbout__logo.is-off path { transition: none; stroke-width: 0; }
+}
