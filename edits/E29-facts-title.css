@@ -1,0 +1,7 @@
+/* E29 · Заголовок «About us» (см. E29-facts-title.js): отступы — как у заголовка услуг выше.
+   От заголовка до карточек — нижнее поле заголовка услуг clamp(3rem, 5vw, 4.25rem) (68 на 1440): поле заголовка снято,
+   шаг даёт сетка блока. Над заголовком — поле секции сайта (--section-pad, как у секции услуг), а не прежние 48:
+   с заголовком блок стал разделом и отделяется от карточек услуг, как разделы друг от друга. */
+.facts .wwFactsHead { margin-bottom: 0 !important; }
+.facts .facts__inner:has(.wwFactsHead) { row-gap: clamp(3rem, 5vw, 4.25rem) !important; }
+.facts.facts:has(.wwFactsHead) { padding-top: var(--section-pad) !important; }
