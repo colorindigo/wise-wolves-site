@@ -19,3 +19,23 @@
 }
 .facts .facts__mission::before { --ww-logo: url(/wise-wolves-site/media/assets/ww-mark-bg.svg); aspect-ratio: 86 / 32.8; }
 .facts .facts__philanthropy::before { --ww-logo: url(/wise-wolves-site/media/assets/tf-elephants-bg.svg); aspect-ratio: 154 / 57; }
+/* Заголовки обеих карточек — крупно, как у больших карточек услуг выше («Portfolio management», «Payment accounts»):
+   clamp(1.4rem, 2vw, 1.8rem) / 500 / 1.2, разрядка −0.024em. Владелец 11.12.2026: «делаем крупно заголовки у этих двух
+   блоков». Было 20.8 / 500 / 1.08. Карточки растут под заголовок сами. */
+.facts .facts__mission-title, .facts .facts__phil-title {
+  font-size: clamp(1.4rem, 2vw, 1.8rem) !important; line-height: 1.2 !important; letter-spacing: -0.024em !important;
+}
+/* Обводки нет, фон — серо-голубой тон плашек услуг выше (E13, покой --core: linear-gradient(160deg, #edf2f7, #e1e9f1)).
+   На наведении — как у плашек услуг: белая заливка проявляется внутренней тенью, под карточкой та же тень E17, +2 %.
+   Владелец 11.12.2026: «строк у фонов под ними убираем и делаем так же голубо-серыми бледными, как выше плашки».
+   Было (E17): без заливки, край — обводка --line 1 px. Знак в фоне лежит выше заливки (z-index −1 в своём слое). */
+.facts .facts__mission,
+.facts .facts__philanthropy {
+  background: linear-gradient(160deg, #edf2f7, #e1e9f1) !important;
+  box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0), 0 0 0 color-mix(in srgb, var(--navy) 0%, transparent) !important;
+}
+.facts .facts__mission:hover,
+.facts .facts__philanthropy:hover {
+  box-shadow: inset 0 0 0 100vmax #fff,
+    0 clamp(32px, 4.65vw, 67px) clamp(48px, 6.95vw, 100px) color-mix(in srgb, var(--navy) 26%, transparent) !important;
+}
