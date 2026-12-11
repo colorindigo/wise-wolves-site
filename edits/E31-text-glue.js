@@ -10,7 +10,7 @@
 (function () {
   var NB = String.fromCharCode(160);
   var SERVICE = 'a an the to of in on at by for from with and or but nor as into onto per via &'.split(' ');
-  var SEL = 'main p, main li, main h2, main h3, main h4, main dd, main dt, .wwFoot p';
+  var SEL = 'main p, main li, main h2, main h3, main h4, main dd, main dt, main .article__title, .wwFoot p';
   var saved = null;
   var cv = document.createElement('canvas').getContext('2d');
 
@@ -56,7 +56,10 @@
         var n = nodes[k], t = n.textContent.replace(/\s+$/, ''), i = t.search(/ (?=\S*$)/);
         if (i < 0) { if (/\S/.test(t)) break; continue; }
         var cand = n.textContent.slice(0, i) + NB + n.textContent.slice(i + 1);
-        if (fits(el, chunkAt(cand, i))) {
+        // Хвост склеивается только парой слов. Цепочка с уже склеенными предлогами («to the relevant registers.») давала
+        // неразрывный кусок в 4 слова: он уезжал целиком и оставлял посреди абзаца строку из одного слова («reported»).
+        var ch = chunkAt(cand, i);
+        if (ch.split(NB).length <= 2 && fits(el, ch)) {
           if (!saved.some(function (s) { return s[0] === n; })) saved.push([n, n.textContent]);
           n.textContent = cand;
         }
