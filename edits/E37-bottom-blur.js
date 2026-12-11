@@ -5,8 +5,8 @@
    шагом 12.5 %, самый сильный — у края. Поверх — белый градиент от прозрачного к белому у края. Стили — E37-*.css. */
 (function () {
   // Цвет градиента — по тому, что под нижним краем окна (владелец 11.12.2026: «на чёрном нужно чёрный градиент», «нужно
-  // менять автоматом»). Берётся первый слой под точкой у края: непрозрачный фон решает яркостью, видео или картинка вне
-  // первого экрана — тёмные (видео под CTA затемнено). Класс wwBottomBlur--dark плавно меняет белый градиент на чёрный.
+  // менять автоматом»). Берётся первый слой под точкой у края: непрозрачный фон решает яркостью. Владелец: «тут тоже белый,
+  // чёрный только там, где телефоны, всё» — видео CTA (светлое) не считается тёмным, чёрный остаётся только на блоке приложения. Класс wwBottomBlur--dark плавно меняет белый градиент на чёрный.
   var el = null, raf = 0;
   function lum(c) { var m = c.match(/[\d.]+/g); if (!m) return null; if (m[3] !== undefined && +m[3] < 0.5) return null;
     return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }
@@ -14,7 +14,6 @@
     var hits = document.elementsFromPoint(innerWidth / 2, innerHeight - 2);
     for (var i = 0; i < hits.length; i++) {
       var h = hits[i]; if (h === el || el.contains(h)) continue;
-      if (/^(VIDEO|IMG|CANVAS)$/.test(h.tagName)) { var sec = h.closest('main > section'); return !(sec && !sec.previousElementSibling); }
       var l = lum(getComputedStyle(h).backgroundColor); if (l !== null) return l < 0.4;
     }
     return false;
