@@ -7,8 +7,9 @@
 (function () {
   var MAP = {
     'Portfolio management': { f: 'pm', x: 0, y: 0, w: 549, h: 602.5 },
-    'Investment advice':    { f: 'ia', x: 0, y: 11, w: 167, h: 179 },
-    'Brokerage':            { f: 'br', x: 0, y: 11, w: 167, h: 179 },
+    // IA и BR: иконка поднята на 14 (было y 11; при 24 верх стекла упирался в край карточки) — владелец 11.12.2026: «может иконку двинуть выше». Текст на месте.
+    'Investment advice':    { f: 'ia', x: 0, y: -3, w: 167, h: 179 },
+    'Brokerage':            { f: 'br', x: 0, y: -3, w: 167, h: 179 },
     'Payment accounts':     { f: 'pay', x: -111, y: 0, w: 650.5, h: 602.5 }
   };
   var made = [];
