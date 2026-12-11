@@ -2,7 +2,7 @@
 // подходит к экрану. Телефон — модель владельца из Spline (phone.glb) с маткапом тёмно-серого матового металла v6 —
 // тот же, что во вставках ролика WW Oleg (experiments/promo, Phone.tsx · PresetStage.tsx).
 // Правый телефон кликается: идёт флоу онбординга из Figma WW Labs («WWLabs onboarding flow» 19190:4711, экспорт 3×
-// из вставки «Онбординг», здесь 2×) и вход на главную (`Main · kit v1` / `Main` 19566:39204, экспорт 11.12.2026).
+// из вставки «Онбординг», здесь тоже 3×) и вход на главную (`Main · kit v1` / `Main` 19566:39204, экспорт 11.12.2026).
 // Ввод на экранах — перенос wwonbMotion.ts / WWOnboarding.tsx: те же координаты, шрифты и времена событий, только
 // время идёт по клику: клик — экран проигрывает своё действие и пуш к следующему.
 // Левый телефон показывает заставку: знак и надпись собираются, по диагонали плывут кольца частиц — всё рисуется
@@ -367,7 +367,7 @@ function makeFlow(im, S, VH) {
 // слои экрана: заголовок с текстом, кнопки, логотип, статус-бар. Владелец 11.12.2026: «заставку… есть зацикленная в фигме,
 // возьми там с видео», «в первом блоке будет онбординг телефона, а во втором чат», «не нужно просто заставку».
 // Было: отдельный телефон с заставкой, нарисованной кодом, и статичный кадр видео под первым экраном флоу.
-// Отдаёт два холста 780 × 1688 (pt × 2): bg — видео с затемнением, обновляется вызовом update(); top — слои экрана.
+// Отдаёт два холста 1170 × 2532 (pt × 3): bg — видео с затемнением, обновляется вызовом update(); top — слои экрана.
 function makeSplashLayer(im, video, poster) {
   // Выгрузка Figma кладёт слои на непрозрачный чёрный. Текст и логотип белые (знак — белый с прозрачностью), поэтому
   // прозрачность восстанавливается по яркости: белый, альфа = яркость. Кнопки непрозрачны — берутся по своим
@@ -379,14 +379,16 @@ function makeSplashLayer(im, video, poster) {
     for (let i = 0; i < a.length; i += 4) { a[i + 3] = Math.max(a[i], a[i + 1], a[i + 2]); a[i] = a[i + 1] = a[i + 2] = 255; }
     x.putImageData(d, 0, 0); return k2;
   };
-  const top = document.createElement('canvas'); top.width = 780; top.height = 1688;
+  // слои — 3× (выгрузка Figma 11.12.2026; владелец: «статику тоже в 3 икс сделай»), координаты в pt кадра 390 × 844
+  const top = document.createElement('canvas'); top.width = 390 * 3; top.height = 844 * 3;
   {
     const t = top.getContext('2d');
-    t.drawImage(lumaKey(im.sp_body), 0, 0, 780, 1376);
-    t.drawImage(lumaKey(im.sp_logo), 96 * 2, 114 * 2, 197 * 2, 214 * 2);
+    t.setTransform(3, 0, 0, 3, 0, 0);
+    t.drawImage(lumaKey(im.sp_body), 0, 0, 390, 688);
+    t.drawImage(lumaKey(im.sp_logo), 96, 114, 197, 214);
     t.save(); t.beginPath();
-    [2, 66].forEach((y) => t.roundRect(16 * 2, (688 + y) * 2, 358 * 2, 56 * 2, 12 * 2));
-    t.clip(); t.drawImage(im.sp_footer, 0, 688 * 2, 780, 312); t.restore();
+    [2, 66].forEach((y) => t.roundRect(16, 688 + y, 358, 56, 12));
+    t.clip(); t.drawImage(im.sp_footer, 0, 688, 390, 156); t.restore();
   }
   // Фон — 3× (1170 × 2532): видео 1080 × 1920 (было 720 × 1280 в холсте 2×, владелец: «видео… мутное»). Пока видео не
   // готово, рисуется его первый кадр (poster, video/splash.jpg) — видео стартует с того же кадра, подмена не видна.
@@ -500,9 +502,9 @@ export async function mount(stage, opt = {}) {
   const [gltf, matcap, imgs, splashPoster, homePoster] = await Promise.all([
     new GLTFLoader().loadAsync(BASE + 'phone.glb'),
     new THREE.TextureLoader().loadAsync(BASE + 'matcap.png'),
-    Promise.all([...NAMES.map((n) => loadImg(`${BASE}screens/${n}.jpg`)), ...PNG.map((n) => loadImg(`${BASE}screens/${n}.png`)),
-      ...SPL.map((n) => loadImg(`${BASE}screens/splash_${n}.png`))]),
-    loadImg(BASE + 'video/splash.jpg?v=3x'), loadImg(BASE + 'video/home-refresh.jpg?v=3x'),
+    Promise.all([...NAMES.map((n) => loadImg(`${BASE}screens/${n}.jpg?v=3x`)), ...PNG.map((n) => loadImg(`${BASE}screens/${n}.png?v=3x`)),
+      ...SPL.map((n) => loadImg(`${BASE}screens/splash_${n}.png?v=3x`))]),
+    loadImg(BASE + 'video/splash.jpg?v=3x'), loadImg(BASE + 'video/home-refresh.jpg?v=3x2'),
     Promise.all(fonts.map((f) => f.load().then(() => document.fonts.add(f)))),
   ]);
   if (opt.cancelled && opt.cancelled()) return null;
