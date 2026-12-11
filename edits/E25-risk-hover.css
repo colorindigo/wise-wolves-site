@@ -29,3 +29,11 @@
    our solutions», и без стрелки: стрелка у неё вела бы на страницу, а кнопка теперь в первую очередь раскрывает плашку. */
 .wwRisk { order: -1; }
 .wwRisk .risknote__more > span:has(> .wbArrow) { display: none !important; }
+/* Владелец 11.12.2026: «по ховеру попап: заголовок не капсом, крупнее и жирнее, а текст темнее, и сам заголовок, а то читать
+   тяжело». Заголовок — стиль заголовка карточки услуг (18.4 / 500, ink-900, обычный регистр), абзацы — тон текста карточек
+   (ink-600) при прежнем кегле. Значения сайта, не новые. */
+.wwRisk__pop .risknote__label {
+  font-size: 18.4px !important; font-weight: 500 !important; line-height: 1.2 !important;
+  letter-spacing: -0.012em !important; text-transform: none !important; color: var(--ink-900, #0B1F2E) !important;
+}
+.wwRisk__pop .risknote__text, .wwRisk__pop .risknote__text * { color: var(--ink-600, #47596A) !important; }
