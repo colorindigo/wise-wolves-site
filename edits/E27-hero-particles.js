@@ -18,7 +18,8 @@
    Производительность: кадр видео заливается только когда он новый (requestVideoFrameCallback); всё стоит, когда хиро
    ушёл из окна или вкладка скрыта; плотность ограничена (клетка 6 px, на телефоне 5 px, не больше 60 000 частиц). */
 (function () {
-  var Q = /[?&]hero=particles\b/.test(location.search);
+  // Адрес читается при каждом включении, а не один раз: логотип в шапке переключает вариант на лету (E38).
+  function Q() { return /[?&]hero=particles\b/.test(location.search); }
   var CELL_DESK = 4, CELL_PHONE = 4, MAX = 140000;
   var RADIUS_PX = 160, POWER = 1.6, DOT_MIN = 0.4, DOT_MAX = 0.95;
 
@@ -95,7 +96,7 @@
   function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
 
   function on() {
-    if (!Q || st) return;
+    if (!Q() || st) return;
     var hero = document.querySelector('.home-hero--cover');
     if (!hero) return;
     var canvas = document.createElement('canvas');
