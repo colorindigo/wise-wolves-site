@@ -580,7 +580,7 @@ export async function mount(stage, opt = {}) {
     const isl = new THREE.Mesh(islandGeo, islandMat);
     isl.position.set(0, SH / 2 - (11 + 18.5) * PT, FRONT + 0.09); isl.renderOrder = 100; g.add(isl);
     const pivot = new THREE.Group(); pivot.add(g);
-    pivot.userData = { screen: scr, drag: { rx: 0, ry: 0 } };
+    pivot.userData = { screen: scr };
     scene.add(pivot);
     return pivot;
   }
@@ -592,13 +592,12 @@ export async function mount(stage, opt = {}) {
   // Владелец 11.12.2026: «телефоны чуть разъединить друг от друга» — по 0.6 ед. наружу (было ±3.05); справа теперь главная.
   // Владелец 11.12.2026: «телефоны параллельно друг другу всегда, сейчас как-то кривовато». Поворот у пары один (ROT), телефоны
   // отличаются только положением. Было: A rx −0.07 ry −0.32 rz −0.17, B rx −0.05 ry +0.36 rz −0.2 — развёрнуты друг к другу.
-  // Покачивание, наклон на появлении и поворот перетаскиванием тоже общие, поэтому параллельность держится на любом кадре.
+  // Покачивание и наклон на появлении тоже общие, поэтому параллельность держится на любом кадре.
   const ROT = { rx: -0.06, ry: -0.26, rz: -0.18 };
   const POSE = {
     A: { x: -3.65, y: 0.95, z: 0.5, ph: 0 },
     B: { x: 3.65, y: -1.05, z: -0.4, ph: 1.7 },
   };
-  const dragRot = { rx: 0, ry: 0 };   // общий поворот перетаскиванием
 
   // ── размер, камера ──
   let aspect = 1, spread = 1;
@@ -618,10 +617,10 @@ export async function mount(stage, opt = {}) {
   }
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
-  // ── ввод: наклон за курсором, перетаскивание вращает телефон, клик по правому — следующий шаг ──
+  // ── ввод: наклон за курсором, клик по левому — следующий шаг онбординга ──
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
   const point = { x: 0, y: 0, tx: 0, ty: 0 };
-  let drag = null, clock = 0;
+  let clock = 0;
   const hit = (ev) => {
     const r = el.getBoundingClientRect();
     v2.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
@@ -633,39 +632,22 @@ export async function mount(stage, opt = {}) {
     const s = hits.find((h) => h.object === A.userData.screen);
     return { who, uv: s ? s.uv : null };
   };
+  // Владелец 11.12.2026: «убери возможность вертеть телефоны мышкой, просто от курсора чуть двигаются, но без нажатия и
+  // вращения». Перетаскивание снято: пара только наклоняется за курсором (scene.rotation в frame). Клик по левому телефону
+  // по-прежнему ведёт онбординг дальше — над ним курсор-указатель, над правым обычный.
   function onMove(ev) {
     const r = el.getBoundingClientRect();
     point.tx = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width) * 2 - 1));
     point.ty = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height) * 2 - 1));
-    if (drag) {
-      const dxp = ev.clientX - drag.x0, dyp = ev.clientY - drag.y0;
-      if (Math.hypot(dxp, dyp) > 6) drag.moved = true;
-      const d = dragRot;
-      d.ry = Math.max(-1.1, Math.min(1.1, drag.ry0 + dxp * 0.008));
-      d.rx = Math.max(-0.45, Math.min(0.45, drag.rx0 + dyp * 0.005));
-      return;
-    }
-    if (ev.pointerType === 'mouse') { const h = hit(ev); el.style.cursor = h ? (h.who === A ? 'pointer' : 'grab') : ''; }
+    if (ev.pointerType === 'mouse') { const h = hit(ev); el.style.cursor = h && h.who === A ? 'pointer' : ''; }
   }
-  function onDown(ev) {
+  function onClick(ev) {
     const h = hit(ev);
-    if (!h) return;
-    const d = dragRot;
-    drag = { who: h.who, x0: ev.clientX, y0: ev.clientY, ry0: d.ry, rx0: d.rx, moved: false, uv: h.uv, id: ev.pointerId };
-    if (h.who === B || ev.pointerType === 'mouse') el.style.cursor = 'grabbing';
-    try { el.setPointerCapture(ev.pointerId); } catch (e) { /* */ }
-  }
-  function onUp(ev) {
-    if (!drag) return;
-    const dd = drag; drag = null;
-    el.style.cursor = '';
-    if (!dd.moved && dd.who === A && ev.type === 'pointerup') { flow.tap(dd.uv ? flow.toPt(dd.uv.x, dd.uv.y) : null, clock); wake(); }
+    if (h && h.who === A) { flow.tap(h.uv ? flow.toPt(h.uv.x, h.uv.y) : null, clock); wake(); }
   }
   el.addEventListener('pointermove', onMove);
-  el.addEventListener('pointerdown', onDown);
-  el.addEventListener('pointerup', onUp);
-  el.addEventListener('pointercancel', onUp);
-  el.addEventListener('pointerleave', () => { point.tx = 0; point.ty = 0; if (!drag) el.style.cursor = ''; });
+  el.addEventListener('click', onClick);
+  el.addEventListener('pointerleave', () => { point.tx = 0; point.ty = 0; el.style.cursor = ''; });
 
   // ── цикл: рисует, только пока блок на экране и вкладка видна ──
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -682,10 +664,9 @@ export async function mount(stage, opt = {}) {
   function wake() { syncVideo(); if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   function place(P, who, t, enter, rotEnter) {
-    const d = dragRot;
     const fl = reduce ? 0 : 1;
     who.position.set(P.x * spread, P.y + 0.16 * Math.sin(t * 0.55 + P.ph) * fl - 14 * (1 - enter), P.z);
-    who.rotation.set(ROT.rx + d.rx + 0.5 * (1 - rotEnter), ROT.ry + d.ry + 0.05 * Math.sin(t * 0.4) * fl, ROT.rz);
+    who.rotation.set(ROT.rx + 0.5 * (1 - rotEnter), ROT.ry + 0.05 * Math.sin(t * 0.4) * fl, ROT.rz);
   }
   function frame(now) {
     raf = 0;
@@ -700,7 +681,6 @@ export async function mount(stage, opt = {}) {
     scene.rotation.set(0.07 * point.y, 0.12 * point.x, 0);
     // появление: снизу с наклоном, по кривой «вперёд», заставка на 0.15 с раньше
     // наклон на появлении — общий (по первому телефону), подъём — каждому свой
-    if (!drag) { const kk = Math.exp(-5 * (1 / 60)); dragRot.ry *= kk; dragRot.rx *= kk; }   // пружина назад
     const eB = reduce ? 1 : ph(tt, 0, 1.6), eA = reduce ? 1 : ph(tt, 0.15, 1.6);
     place(POSE.B, B, tt, eB, eB);
     place(POSE.A, A, tt, eA, eB);
