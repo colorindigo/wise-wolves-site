@@ -1,0 +1,22 @@
+/* E37 · Прогрессивный блюр снизу (см. E37-bottom-blur.js). Полоса 90 px, как у шапки arpeggio; слой n размыт на
+   0.4 × 2^n px и виден в полосе маски от 12.5·(n−1) % до 12.5·(n+2) %. Под шапкой и баннером куки (у шапки слой 20). */
+.wwBottomBlur { position: fixed; left: 0; right: 0; bottom: 0; height: 90px; z-index: 15; pointer-events: none; }
+.wwBottomBlur i {
+  position: absolute; inset: 0; z-index: calc(var(--n) + 1);
+  --a: calc((var(--n) - 1) * 12.5%); --b: calc(var(--n) * 12.5%); --c: calc((var(--n) + 1) * 12.5%); --d: calc((var(--n) + 2) * 12.5%);
+  -webkit-mask-image: linear-gradient(transparent var(--a), #000 var(--b), #000 var(--c), transparent var(--d));
+          mask-image: linear-gradient(transparent var(--a), #000 var(--b), #000 var(--c), transparent var(--d));
+}
+.wwBottomBlur i:nth-child(1) { -webkit-backdrop-filter: blur(0.4px); backdrop-filter: blur(0.4px); }
+.wwBottomBlur i:nth-child(2) { -webkit-backdrop-filter: blur(0.8px); backdrop-filter: blur(0.8px); }
+.wwBottomBlur i:nth-child(3) { -webkit-backdrop-filter: blur(1.6px); backdrop-filter: blur(1.6px); }
+.wwBottomBlur i:nth-child(4) { -webkit-backdrop-filter: blur(3.2px); backdrop-filter: blur(3.2px); }
+.wwBottomBlur i:nth-child(5) { -webkit-backdrop-filter: blur(6.4px); backdrop-filter: blur(6.4px); }
+.wwBottomBlur i:nth-child(6) { -webkit-backdrop-filter: blur(12.8px); backdrop-filter: blur(12.8px); }
+/* последние два слоя доходят до края: маска без хвоста (как у arpeggio) */
+.wwBottomBlur i:nth-child(7) { -webkit-backdrop-filter: blur(25.6px); backdrop-filter: blur(25.6px);
+  -webkit-mask-image: linear-gradient(transparent 75%, #000 87.5%, #000 100%); mask-image: linear-gradient(transparent 75%, #000 87.5%, #000 100%); }
+.wwBottomBlur i:nth-child(8) { -webkit-backdrop-filter: blur(51.2px); backdrop-filter: blur(51.2px);
+  -webkit-mask-image: linear-gradient(transparent 87.5%, #000 100%); mask-image: linear-gradient(transparent 87.5%, #000 100%); }
+/* белый переход поверх блюра */
+.wwBottomBlur::after { content: ''; position: absolute; inset: 0; z-index: 10; background: linear-gradient(rgba(255, 255, 255, 0), #fff); }
