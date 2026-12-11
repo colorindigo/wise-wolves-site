@@ -238,3 +238,11 @@
   background: transparent !important; font-weight: 700 !important;
   transition: opacity 0.5s ease 0s, color 0.3s ease, font-weight 0.3s ease !important;
 }
+/* Разделители между пунктами About: только между пунктами (не над первым и не под последним), с отступом пункта с обеих
+   сторон — не на всю ширину плашки, тоном --line (самая бледная линия сайта). Владелец 11.12.2026: «в меню about
+   сепараторы пропорционально, но очень бледные, не на всю ширину плашки». */
+.site-header__sub .site-header__sublink { position: relative; }
+.site-header__sub .site-header__sublink + .site-header__sublink::before {
+  content: ""; position: absolute; top: 0; left: 1.1rem; right: 1.1rem; height: 1px;
+  background: var(--line); pointer-events: none;
+}
