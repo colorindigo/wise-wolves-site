@@ -5,3 +5,29 @@
 /* У рисунка поле 4 px с каждой стороны рамки (чернила от 4 до 44 из 48), поэтому рамка выносится на 4 px наружу: видимый
    край иконки — на краю заголовка (справа на десктопе, слева на телефоне). */
 .home-hero .hero-corner .wwCornerIcon { margin-left: -4px; margin-right: -4px; }
+
+/* Анимация обводкой (trim path). Владелец 11.12.2026: «сделай в ней плавную анимацию трим-пасом, проявление и исчезание».
+   Цикл 4.4 с, бесконечно; линии по очереди, через 0.12 с: плюс, первый шеврон, второй, третий.
+   · вперёд — прорисовка: 0 → 0.9 с (20 % цикла), кривая enter (0.72, 0, 0, 1);
+   · удержание целой иконки — до 3.0 с (68 %), линейно;
+   · назад — стирание с начала линии (хвост догоняет голову): 3.0 → 3.7 с (84 %), кривая exit (1, 0, 0.28, 1);
+   · пусто до конца цикла.
+   Длина каждой линии нормирована pathLength="1"; штрих 1 при шаге 2, поэтому сдвиг 1 прячет линию целиком.
+   При «уменьшить движение» иконка стоит целой. */
+.home-hero .hero-corner .wwCornerIcon path {
+  stroke-dasharray: 1 2; stroke-dashoffset: 1;
+  animation: wwCornerTrim 4.4s linear infinite both;
+}
+.home-hero .hero-corner .wwCornerIcon .p2 { animation-delay: 0.12s; }
+.home-hero .hero-corner .wwCornerIcon .p3 { animation-delay: 0.24s; }
+.home-hero .hero-corner .wwCornerIcon .p4 { animation-delay: 0.36s; }
+@keyframes wwCornerTrim {
+  0%   { stroke-dashoffset: 1;  animation-timing-function: cubic-bezier(0.72, 0, 0, 1); }
+  20%  { stroke-dashoffset: 0;  animation-timing-function: linear; }
+  68%  { stroke-dashoffset: 0;  animation-timing-function: cubic-bezier(1, 0, 0.28, 1); }
+  84%  { stroke-dashoffset: -1; animation-timing-function: linear; }
+  100% { stroke-dashoffset: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero .hero-corner .wwCornerIcon path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
