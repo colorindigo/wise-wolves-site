@@ -35,10 +35,13 @@
 }
 .newsroom .article__cover { background: #fff !important; }
 .newsroom .article__cover img { transition: opacity 0.5s ease; }
-.newsroom .article__cover .wwSketch { z-index: 1; background: #fff; }
+.newsroom .article__cover .wwSketch { display: none !important; } /* скетчи отклонены 11.12.2026 */
 .newsroom .article__link:hover .wwSketch,
 .newsroom .article__link:focus-visible .wwSketch { opacity: 0; }
 @media (hover: none) { .newsroom .article__cover .wwSketch { display: none; } }
 /* Лента карточек прокручивается только вбок: вертикальная прокрутка у неё запрещена, иначе колесо над лентой двигало
    бы её содержимое вверх-вниз вместо страницы (владелец 11.12.2026: «при скролле блок куда-то ездит»). */
 .newsroom .newsroom__rail { overflow-y: hidden !important; }
+/* Фон карточки — сплошной #F6F9FB, без градиента. Владелец 11.12.2026: «фон на карточке не нужно делать градиентом, а просто
+   F6F9FB». Градиент ставит E21 (файл сессии телефонов) — перебит здесь селектором точнее, E21 не тронут. */
+.newsroom.newsroom .article__link { background: #F6F9FB !important; }

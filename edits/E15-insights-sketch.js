@@ -3,6 +3,9 @@
 (() => {
   const added = [];
   function on() {
+    // Скетчи отклонены владельцем 11.12.2026 («фигня, верни обратно»): слой не вставляется. Без этого браузер, успевший
+    // закэшировать файлы скетчей, рисовал их криво при наведении («по ховеру глюк скетча»).
+    return;
     document.querySelectorAll('.newsroom .article__cover img:not(.wwSketch)').forEach((img) => {
       const cover = img.parentElement;
       if (cover.querySelector('.wwSketch')) return;
