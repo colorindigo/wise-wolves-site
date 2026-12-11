@@ -1,0 +1,23 @@
+/* E36 · 3D-иконки карточек услуг (см. E36-service-3d.js). 1 px макета (кадр 1920) = --wwU. */
+.puzzle-wrap { --wwU: clamp(0.5px, calc(100vw / 1920), 1px); }
+.wwSvc3dCard { position: relative; }
+.wwSvc3d { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; corner-shape: inherit; pointer-events: none; }
+.wwSvc3d img {
+  position: absolute; max-width: none;
+  left: calc(var(--x) * var(--wwU)); top: calc(var(--y) * var(--wwU));
+  width: calc(var(--w) * var(--wwU)); height: calc(var(--h) * var(--wwU));
+}
+.wwSvc3dCard > :not(.wwSvc3d) { position: relative; z-index: 1; }
+/* Investment advice и Brokerage: в макете заголовок на 126 / 146 от верха — текст не заходит под иконку */
+.wwSvc3dCard--ia, .wwSvc3dCard--br { padding-top: max(var(--pad, 24px), calc(126 * var(--wwU))) !important; }
+/* Экспорт группы срезает размытое свечение по своей рамке справа и снизу — на сайте виден прямоугольный край. Справа и снизу
+   картинка уходит в прозрачность с 78 %: стекло и тень под ним стоят левее 65 % и выше 72 % рамки и не задеваются. */
+.wwSvc3d img {
+  -webkit-mask-image: linear-gradient(to right, #000 78%, transparent), linear-gradient(to bottom, #000 78%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, #000 78%, transparent), linear-gradient(to bottom, #000 78%, transparent);
+          mask-composite: intersect;
+}
+/* Payment accounts: в группе макета под кошельком лежат две картинки в режиме Multiply — на фоне карточки их не видно, а в
+   экспорте на прозрачном они стали белёсым прямоугольником. Иконка накладывается на карточку тем же умножением. */
+.wwSvc3dCard--pay .wwSvc3d img { mix-blend-mode: multiply; }

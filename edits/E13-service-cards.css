@@ -46,7 +46,7 @@
 }
 .puzzle-wrap .puzzle__piece--linked:hover {
   background: linear-gradient(160deg, #edf2f7, #e1e9f1) !important;   /* = покой у --core; сайт здесь темнел скачком */
-  box-shadow: inset 0 0 0 100vmax #fff !important;
+  box-shadow: none !important;   /* белая заливка на наведении снята владельцем 11.12.2026: «ховер у блоков не нужно делать белым, просто тень» */
   z-index: 100 !important;
 }
 .puzzle-wrap .puzzle__piece--linked .puzzle__go-text,

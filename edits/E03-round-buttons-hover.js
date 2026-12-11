@@ -68,11 +68,17 @@
     // тоже ховеры сломали и просто состояния», «сделай кнопками тоже как везде с анимацией»). Было: прозрачная ссылка на всю
     // карточку, в покое одна стрелка, надпись капсом — только при наведении. Стало: ссылка — сама кнопка, как у блока
     // трансфера в хиро («только кнопка»); подпись — та же, без капса; стрелка — как у остальных кнопок.
+    // Подписи короче (владелец 11.12.2026: «стрёмно длинные названия — просто делаем Transfer и стрелка, а в других тоже
+    // относительно того, о чём блок, а не трансфер»). Все три ведут на /solutions/investments/. «Get advice» и
+    // «Start trading» — новые подписи по смыслу карточек, источника у них нет.
+    var CARD_CTA = { 'Portfolio management': 'Transfer', 'Investment advice': 'Get advice', 'Brokerage': 'Start trading' };
     document.querySelectorAll('.puzzle__go').forEach(function (g) {
       if (g.classList.contains('wbHeroBtn')) return;
       var t = g.querySelector('.puzzle__go-text');
+      var card = g.closest('.puzzle__piece'), lab = card && card.querySelector('.puzzle__label');
+      var cta = lab && CARD_CTA[lab.textContent.replace(/\s+/g, ' ').trim()];
       g.dataset.wbOrig = g.innerHTML;
-      g.textContent = t ? t.textContent : '';
+      g.textContent = cta || (t ? t.textContent : '');
       g.classList.add('wbHeroBtn', 'wbHeroBtn--fill', 'wbLinkBtn', 'wbCardBtn');
       g.style.setProperty('background-color', 'rgb(11, 31, 46)', 'important');   // --ink-900
       g.style.setProperty('color', '#fff', 'important');

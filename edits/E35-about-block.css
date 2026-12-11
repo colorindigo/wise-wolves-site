@@ -8,8 +8,8 @@ section.facts.wwAboutOn .facts__inner { position: relative; z-index: 1; }
 .wwAbout__body { display: grid; gap: 0.6em; justify-items: center; }
 .wwAbout__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
 .wwAbout__actions .wbBtn { margin: 0 !important; align-self: auto !important; }
-.wwAbout__notes { display: grid; gap: 0.25rem; justify-items: start; text-align: left; margin-top: -0.75rem; }
-.wwAbout__notes .fine-note { margin: 0 !important; max-width: 60ch; font-size: 0.72rem; line-height: 1.5; color: var(--ink-600); opacity: 0.75; }
+/* Сноски сняты; место, которое они занимали (зазор 28 + две строки 38 на 1440), осталось воздухом до следующего блока. */
+.wwAbout { padding-bottom: 4.25rem; }
 
 .wwAbout__logo {
   position: absolute; z-index: 0; pointer-events: none; left: 71%; top: 50%; height: auto; overflow: visible;

@@ -3,7 +3,7 @@
    сделать, только снизу будут две кнопки эбаут и тугезер; когда на них ховер — делается такая анимация лого на эбаут, и надо
    придумать, как логотип тугезера также проявлять и скрывать»; «найди контент туда из самих страниц».
    Копия — дословно со страниц: заголовок и первый абзац — wise-wolves.com/about (h1 «Owned and run / by one family» и абзац под
-   ним); второй абзац — та же страница, блок «Giving back together». Сноски — прежние сноски карточек. Кнопки — прежние кнопки
+   ним); второй абзац — та же страница, блок «Giving back together». Кнопки — прежние кнопки
    карточек с их ссылками (/about/ и together-forever.fund), обе тёмные; подписи — как назвал владелец.
    Логотипы при наведении: у «About us» — линии знака WW из интро (бывшая E23, снята с блока «Capital has to be…»), у «Together
    Forever» — контуры трёх слонов фонда (из tf-elephants-bg.svg: большой слон, два слонёнка и сцепки хобот–хвост; дубли контуров
@@ -71,12 +71,8 @@
     var body = el('div', 'wwAbout__body');
     BODY.forEach(function (t) { var p = el('p', 'phil__body'); p.textContent = t; body.append(p); });
     var row = el('div', 'wwAbout__actions');
-    var notes = el('div', 'wwAbout__notes');
-    ['.facts__mission .wwLic', '.facts__philanthropy .fine-note'].forEach(function (q) {
-      var src = sec.querySelector(q); if (!src) return;
-      var p = el('p', 'fine-note', CIDF); p.textContent = src.textContent.trim(); notes.append(p);
-    });
-    stage.append(title(), body, row, notes);
+    // Сноски (лицензии и пожертвования) сняты владельцем 11.12.2026: «совсем убираем, но пустоту до след блока оставляем»
+    stage.append(title(), body, row);
     var wwSvg = logo('ww', WW, '0 0 1920 1080'), tfSvg = logo('tf', TF, '0 5 154 52');
     sec.classList.add('wwAboutOn');
     if (st.head) st.head.remove();
