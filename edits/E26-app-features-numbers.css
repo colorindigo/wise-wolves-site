@@ -1,0 +1,21 @@
+/* E26 · Пункты под телефонами («Opened by invitation» и т. д.): без линии сверху, крупные номера 01. 02. над заголовками
+   Владелец 11.12.2026: «полоску убираем, у нас нет теперь такого стиля, а блок в высоту увеличиваем и делаем номера 01. и
+   т. д. над заголовками крупно». Линия и её отступ (border-top + padding-top 40) сняты; от телефонов блок отодвинут дальше
+   (margin-top 56 → 96), чтобы номера не липли к сцене. Номер — стиль крупных цифр сайта (.facts__figure: Light 48/1,
+   разрядка −0.03em, табличные цифры), тон — подписи тёмной секции (--steel). До заголовка 24.
+   Файл отдельный: стили самого ряда живут в E16 (сессия 3D-телефонов), здесь только поверх. */
+.platform.e16 .platform__features {
+  border-top: 0 !important; padding-top: 0 !important; margin-top: 96px !important;
+  counter-reset: wwFeat;
+}
+.platform.e16 .platform__features > div { counter-increment: wwFeat; }
+.platform.e16 .platform__features dt::before {
+  content: counter(wwFeat, decimal-leading-zero) ".";
+  display: block; margin-bottom: 24px;
+  font-size: 48px; font-weight: 300; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  color: var(--steel, #91A5B9);
+}
+@media (max-width: 900px) {
+  .platform.e16 .platform__features { margin-top: 64px !important; }
+  .platform.e16 .platform__features dt::before { font-size: 40px; margin-bottom: 16px; }
+}
