@@ -228,3 +228,13 @@
   vertical-align: middle;
   transform: translateY(var(--wwChevY, -0.2em)) rotate(45deg) !important;
 }
+
+/* Выпадающее меню About: без фоновой плашки под наведённым пунктом (из исходной вёрстки — #91a5b924), наведённый — жирный,
+   как в верхнем меню (700), остальные гаснут до 0.6 (правило выше). Владелец 11.12.2026: «в абаут меню внутри не делаем
+   фоновые тёмные плашки, а как и в меню сверху выделяем жирным, а остальные гасим немного». Жирность меняется плавно
+   (Figtree переменный), пункт — блок по левому краю, ширина соседей от этого не зависит. */
+.site-header__sub .site-header__sublink { transition: opacity 0.5s ease 0.12s, color 0.3s ease, font-weight 0.3s ease !important; }
+.site-header__sub .site-header__sublink:hover, .site-header__sub .site-header__sublink:focus-visible {
+  background: transparent !important; font-weight: 700 !important;
+  transition: opacity 0.5s ease 0s, color 0.3s ease, font-weight 0.3s ease !important;
+}

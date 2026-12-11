@@ -1,7 +1,7 @@
 /* E23 · Линии интро справа от «Capital has to be…» — см. E23-phil-lines.js.
    SVG за текстом, в пустом поле справа: правый край кадра уходит за край окна на 22 % его ширины, лишнее срезает секция.
    Края кадра уходят в прозрачность маской-эллипсом (владелец 11.12.2026: «тут тоже уводить в фейд») — линии не обрываются
-   о край. Цвет — --ink-900, толщину и подрезку задаёт скрипт. На узких экранах (≤ 900) места справа нет — не показывается. */
+   о край. Цвет — --slate (бледнее чернил, владелец 11.12.2026), толщину и подрезку задаёт скрипт. На узких экранах (≤ 900) места справа нет — не показывается. */
 .philosophy .phil__stage { z-index: 1; }
 .philosophy:has(.wwPhilLines) { overflow-x: clip; }
 .wwPhilLines {
@@ -13,7 +13,7 @@
           mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 100%);
 }
 .wwPhilLines path {
-  fill: none; stroke: var(--ink-900, #0B1F2E); stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--slate, #9DAAB5); stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 0 200;
 }
 @media (max-width: 900px) { .wwPhilLines { display: none; } }
