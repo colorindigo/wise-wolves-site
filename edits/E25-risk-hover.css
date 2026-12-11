@@ -1,0 +1,27 @@
+/* E25 · Риски кнопкой рядом с «Explore our solutions», текст плашкой по наведению — см. E25-risk-hover.js.
+   Кнопки в ряд через 12. Плашка — белая, радиус 24 сквирклом, без обводки, с тенью карточек сайта (как у facts в наведении):
+   висит поверх раздела. Под правым краем кнопки, на 12 ниже; мост ::before держит наведение, пока курсор идёт к плашке.
+   Появление — 0.3 с ease, как наведения сайта. */
+.ww-risk-moved .risknote { display: none !important; }
+.puzzle-head__side:has(.wwRisk) { align-items: center; gap: 12px; }
+/* шапка раздела выше карточек услуг по слоям, иначе плашка уходит под них */
+.puzzle-head:has(.wwRisk) { position: relative; z-index: 5; }
+.wwRisk { position: relative; display: inline-flex; }
+.wwRisk .risknote__more.wbBtn { display: inline-flex !important; }
+.wwRisk__pop {
+  position: absolute; z-index: 30; right: 0; top: calc(100% + 12px);
+  width: min(560px, 70vw); display: grid; gap: 12px;
+  padding: 24px; border-radius: 24px; corner-shape: superellipse(2);
+  background: var(--white, #fff); border: 0;
+  box-shadow: 0 clamp(24px, 3vw, 44px) clamp(40px, 5vw, 72px) color-mix(in srgb, var(--navy) 22%, transparent);
+  opacity: 0; translate: 0 8px; visibility: hidden; pointer-events: none;
+  transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s linear 0.3s;
+}
+.wwRisk__pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.wwRisk:hover .wwRisk__pop, .wwRisk:focus-within .wwRisk__pop {
+  opacity: 1; translate: 0 0; visibility: visible; pointer-events: auto;
+  transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s;
+}
+.wwRisk__pop .risknote__label { margin: 0; }
+.wwRisk__pop .risknote__text { margin: 0; }
+.wwRisk__pop .risknote__rest { display: inline !important; }
