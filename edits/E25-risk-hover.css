@@ -37,3 +37,7 @@
   letter-spacing: -0.012em !important; text-transform: none !important; color: var(--ink-900, #0B1F2E) !important;
 }
 .wwRisk__pop .risknote__text, .wwRisk__pop .risknote__text * { color: var(--ink-600, #47596A) !important; }
+/* Значок «?» в кружке слева от «Risk notice» (см. E25-risk-hover.js): 16, как стрелки кнопок, линия 1.6 px на экране, как
+   обводка кнопки. Отступ до текста — gap кнопки (0.6rem). */
+.wwRiskIco svg { display: block; }
+.wwRiskIco svg, .wwRiskIco svg * { vector-effect: non-scaling-stroke; stroke-width: 1.6px !important; }
