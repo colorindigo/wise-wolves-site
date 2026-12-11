@@ -1,0 +1,21 @@
+/* E28 · Карточки «A family company» и «Philanthropy» — поровну, в фоне каждой её знак, крупно и бледно.
+   Владелец 11.12.2026: «карточки на равные доли поделить и вставить на фон крупно логотипы свои бледно, и часть уходить
+   будет справа по маске, но очень крупно».
+   Было: колонки 701 / 452 (1.55fr / 1fr); в «A family company» — водяной знак WW 182 px с прозрачностью 7 % у нижнего края.
+   Стало: колонки 1fr / 1fr. В «A family company» — знак WW (media/assets/ww-mark-bg.svg: знак кита без надписи, с его
+   бледной третьей полосой), в «Philanthropy» — слоны Together Forever (media/assets/tf-elephants-bg.svg: логотип фонда без
+   надписи). Оба — маской, цветом чернил на 4 %; шириной 120 % карточки, левый край на 30 % её ширины, по центру по
+   вертикали — правая половина уходит за край карточки и срезана. Старый водяной знак снят. Знак лежит под содержимым (isolation + z-index −1). */
+@media (min-width: 860px) { .facts .facts__cards { grid-template-columns: 1fr 1fr !important; } }  /* ниже 860 карточки стопкой, как в исходнике */
+.facts .facts__mission,
+.facts .facts__philanthropy { position: relative; overflow: hidden !important; isolation: isolate; }
+.facts .facts__watermark { display: none !important; }
+.facts .facts__mission::before,
+.facts .facts__philanthropy::before {
+  content: '' !important; display: block !important; position: absolute !important; z-index: -1; pointer-events: none;
+  top: 50%; left: 30%; width: 120%; transform: translateY(-50%);
+  background: color-mix(in srgb, var(--ink-900) 4%, transparent);
+  -webkit-mask: var(--ww-logo) no-repeat center / contain; mask: var(--ww-logo) no-repeat center / contain;
+}
+.facts .facts__mission::before { --ww-logo: url(/wise-wolves-site/media/assets/ww-mark-bg.svg); aspect-ratio: 86 / 32.8; }
+.facts .facts__philanthropy::before { --ww-logo: url(/wise-wolves-site/media/assets/tf-elephants-bg.svg); aspect-ratio: 154 / 57; }

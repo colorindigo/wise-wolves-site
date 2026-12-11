@@ -1,0 +1,12 @@
+/* E27 · Фон хиро частицами по видео (вариант, ?hero=particles) — см. E27-hero-particles.js.
+   Холст встаёт на место видео E01 с тем же классом home-hero__cover, поэтому раскладка (cover на весь хиро) и светлая
+   версия E08 (прозрачность и маска-градиент к белому) достаются ему те же. Видео остаётся источником кадров и прячется. */
+.home-hero canvas.ww-particles { display: block; pointer-events: none; }
+/* Проявление, когда нарисован первый кадр: прозрачность E08 (0.6 с, кривая выхода), как у видео E01. */
+.home-hero canvas.ww-particles:not(.is-on) { opacity: 0 !important; }
+/* Видео — только источник кадров: не видно, но играет (прозрачность 0, а не display:none — иначе браузер его остановит). */
+html.ww-particles-on .home-hero video.home-hero__cover { opacity: 0 !important; }
+/* Тёмная версия: зазоры между частицами — тёмный тон сайта, а не серая подложка секции. */
+html.ww-particles-on:not(.ww-light) .home-hero--cover { background-color: var(--ink-900) !important; }
+/* Светлая версия: частицы на белом читаются слабее сплошного видео, поэтому 0.45 вместо 0.2 у видео. */
+html.ww-light .home-hero--cover canvas.ww-particles.is-on { opacity: 0.45; }
