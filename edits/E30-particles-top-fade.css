@@ -1,0 +1,7 @@
+/* E30 · Вариант хиро с частицами (?hero=particles, E27): сверху частицы плавно уходят в белый, чтобы меню и «Client login»
+   читались на чистом фоне. Делается той же маской, что у E08 гасит низ (белый — это фон хиро под холстом), только с двумя
+   концами: прозрачно до 60 px, полная сила к 320 px, затем прежнее затухание к 75 %. Видео-версию не трогает. */
+html.ww-light .home-hero canvas.ww-particles {
+  -webkit-mask-image: linear-gradient(transparent 0, transparent 60px, #000 320px, transparent 75%) !important;
+  mask-image: linear-gradient(transparent 0, transparent 60px, #000 320px, transparent 75%) !important;
+}
