@@ -24,7 +24,8 @@
 .platform--white.e16 .platform__inner h2,
 .platform--white.e16 .platform__inner h2 em { color: #fff; }   /* «заголовок чисто белый»: обе строки, без --accent-blue */
 .platform--white.e16 .platform__lede { color: var(--mist); }
-.platform--white.e16 .platform__features { border-top-color: var(--line-on-dark) !important; }
+/* линии над рядом пунктов нет — её снимает E26 (владелец 11.12.2026: «полоску убираем, у нас нет теперь такого стиля»);
+   прежний цвет линии --line-on-dark отсюда убран */
 .platform--white.e16 .platform__features dt { color: #fff; }
 .platform--white.e16 .platform__features dd { color: var(--steel); }
 
