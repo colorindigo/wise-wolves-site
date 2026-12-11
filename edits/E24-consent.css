@@ -1,0 +1,25 @@
+/* E24 · Плашка куки: без обводки, радиус 24 сквирклом, «Accept» чёрная, «Reject» контуром
+   Владелец 11.12.2026: «куки скругление сделать как все плашки и сквиркл. и опять у тебя бордер с тенью, нафиг его», «кнопка
+   accept чёрная, а reject бордером». Радиус — как у плашек facts и Insights (24, squircle). Обводка 1px var(--line) снята:
+   белая плашка над страницей уже отделена тенью, обводка давала ей второй край. Тень осталась — плашка висит поверх контента.
+   «Reject» без заливки: E03 видит прозрачный фон и делает её контурной (контур 1.6 в цвет надписи, заливка при наведении). */
+.consent {
+  border: 0 !important;
+  border-radius: 24px !important; corner-shape: superellipse(2);
+  padding: 24px !important;
+}
+.consent .consent__btn[data-consent="denied"] {
+  background: transparent !important; border-color: transparent !important; color: var(--ink-900) !important;
+}
+/* Десктоп: на всю ширину колонки сайта (как контейнер шапки), текст слева, кнопки справа по центру высоты.
+   Владелец 11.12.2026: «на десктопе куки делать на всю ширину, текст слева, а кнопки справа». */
+@media (min-width: 901px) {
+  .consent {
+    max-width: var(--max-width) !important;
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px !important; row-gap: 4px !important;
+    align-items: center;
+  }
+  .consent .consent__title { grid-column: 1; grid-row: 1; }
+  .consent .consent__text { grid-column: 1; grid-row: 2; }
+  .consent .consent__actions { grid-column: 2; grid-row: 1 / 3; flex-wrap: nowrap; }
+}
