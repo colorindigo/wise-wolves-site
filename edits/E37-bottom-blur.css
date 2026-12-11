@@ -1,9 +1,12 @@
-/* E37 · Прогрессивный блюр снизу (см. E37-bottom-blur.js). Полоса 90 px, как у шапки arpeggio; слой n размыт на
-   0.4 × 2^n px и виден в полосе маски от 12.5·(n−1) % до 12.5·(n+2) %. Под шапкой и баннером куки (у шапки слой 20). */
-.wwBottomBlur { position: fixed; left: 0; right: 0; bottom: 0; height: 90px; z-index: 15; pointer-events: none; }
+/* E37 · Прогрессивный блюр снизу (см. E37-bottom-blur.js). Видимая полоса 140 px (было 90, затем 120; владелец: «чуть выше поднять, совсем немного»). Владелец 11.12.2026: «как будто блюр не
+   доходит и дырка», «сделай его от самого края браузера»: у кромки элемента backdrop-filter слабеет (за краем ему нечего
+   брать), поэтому полоса выведена за экран на 60 px вниз и в стороны — у края окна блюр полный. 8 слоёв, 0.4 × 2^n px,
+   полосы маски по 17.5 px (140 / 8): слой n проявляется на (n−1)·15 → n·15 и уходит на (n+1)·15 → (n+2)·15, последние два
+   держатся до низа. Белый поверх — сплошной за 17.5 px до края окна. Слой 15 — под шапкой (20). */
+.wwBottomBlur { position: fixed; left: -60px; right: -60px; bottom: -60px; height: 200px; z-index: 15; pointer-events: none; }
 .wwBottomBlur i {
   position: absolute; inset: 0; z-index: calc(var(--n) + 1);
-  --a: calc((var(--n) - 1) * 12.5%); --b: calc(var(--n) * 12.5%); --c: calc((var(--n) + 1) * 12.5%); --d: calc((var(--n) + 2) * 12.5%);
+  --a: calc((var(--n) - 1) * 17.5px); --b: calc(var(--n) * 17.5px); --c: calc((var(--n) + 1) * 17.5px); --d: calc((var(--n) + 2) * 17.5px);
   -webkit-mask-image: linear-gradient(transparent var(--a), #000 var(--b), #000 var(--c), transparent var(--d));
           mask-image: linear-gradient(transparent var(--a), #000 var(--b), #000 var(--c), transparent var(--d));
 }
@@ -13,10 +16,8 @@
 .wwBottomBlur i:nth-child(4) { -webkit-backdrop-filter: blur(3.2px); backdrop-filter: blur(3.2px); }
 .wwBottomBlur i:nth-child(5) { -webkit-backdrop-filter: blur(6.4px); backdrop-filter: blur(6.4px); }
 .wwBottomBlur i:nth-child(6) { -webkit-backdrop-filter: blur(12.8px); backdrop-filter: blur(12.8px); }
-/* последние два слоя доходят до края: маска без хвоста (как у arpeggio) */
 .wwBottomBlur i:nth-child(7) { -webkit-backdrop-filter: blur(25.6px); backdrop-filter: blur(25.6px);
-  -webkit-mask-image: linear-gradient(transparent 75%, #000 87.5%, #000 100%); mask-image: linear-gradient(transparent 75%, #000 87.5%, #000 100%); }
+  -webkit-mask-image: linear-gradient(transparent 87.5px, #000 105px); mask-image: linear-gradient(transparent 87.5px, #000 105px); }
 .wwBottomBlur i:nth-child(8) { -webkit-backdrop-filter: blur(51.2px); backdrop-filter: blur(51.2px);
-  -webkit-mask-image: linear-gradient(transparent 87.5%, #000 100%); mask-image: linear-gradient(transparent 87.5%, #000 100%); }
-/* белый переход поверх блюра */
-.wwBottomBlur::after { content: ''; position: absolute; inset: 0; z-index: 10; background: linear-gradient(rgba(255, 255, 255, 0), #fff); }
+  -webkit-mask-image: linear-gradient(transparent 105px, #000 122.5px); mask-image: linear-gradient(transparent 105px, #000 122.5px); }
+.wwBottomBlur::after { content: ''; position: absolute; inset: 0; z-index: 10; background: linear-gradient(rgba(255, 255, 255, 0) 0, #fff 122.5px); }

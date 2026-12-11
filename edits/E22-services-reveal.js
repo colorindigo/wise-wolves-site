@@ -15,6 +15,13 @@
       list.push({ el: e.target, r: e.boundingClientRect });
     });
     if (!list.length) return;
+    // Владелец 11.12.2026: «подгружай Brokerage вместе, чтоб дыры не было, со всеми блоками, а не пока до неё дошёл». Как
+    // только въехала первая карточка, остальные (ещё не въехавшие) выезжают с ней одной порцией, по тому же шагу.
+    cards.forEach(function (c) {
+      if (!c.classList.contains('wwP') || c.classList.contains('wwP--in') || list.some(function (o) { return o.el === c; })) return;
+      io.unobserve(c); list.push({ el: c, r: c.getBoundingClientRect() });
+    });
+    list.forEach(function (o) { o.r = o.el.getBoundingClientRect(); });   // все места — в один момент, иначе порядок рядов сбивается
     list.sort(function (a, b) { return a.r.top - b.r.top; });
     var rows = [];
     list.forEach(function (o) { var row = rows[rows.length - 1]; if (row && Math.abs(o.r.top - row[0].r.top) <= 24) row.push(o); else rows.push([o]); });

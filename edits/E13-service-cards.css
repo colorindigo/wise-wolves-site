@@ -46,7 +46,9 @@
 }
 .puzzle-wrap .puzzle__piece--linked:hover {
   background: linear-gradient(160deg, #edf2f7, #e1e9f1) !important;   /* = покой у --core; сайт здесь темнел скачком */
-  box-shadow: none !important;   /* белая заливка на наведении снята владельцем 11.12.2026: «ховер у блоков не нужно делать белым, просто тень» */
+  /* Белую заливку владелец снял («не нужно делать белым, просто тень»), затем вернул осветление: «всё-таки хочется, чтоб
+     он светлел на ховер» — не до белого, а белым на 55 % поверх градиента. */
+  box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.55) !important;
   z-index: 100 !important;
 }
 .puzzle-wrap .puzzle__piece--linked .puzzle__go-text,
