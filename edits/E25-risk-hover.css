@@ -36,27 +36,5 @@
   letter-spacing: -0.012em !important; text-transform: none !important; color: var(--ink-900, #0B1F2E) !important;
 }
 .wwRisk__pop .risknote__text, .wwRisk__pop .risknote__text * { color: var(--ink-600, #47596A) !important; }
-/* Значок «?» в кружке слева от «Risk notice» (см. E25-risk-hover.js): 16, как стрелки кнопок, линия 1.6 px на экране, как
-   обводка кнопки. Отступ до текста — gap кнопки (0.6rem). */
-.wwRiskIco svg { display: block; }
-.wwRiskIco svg, .wwRiskIco svg * { vector-effect: non-scaling-stroke; stroke-width: 1.6px !important; }
-
-/* Владелец 11.12.2026: «иконку крупнее, но толщину строка не менять, а когда наводим — она уезжает влево, надпись сдвигается
-   тоже влево и появляется стрелка, как у соседней кнопки; убираем — и обратно всё возвращается».
-   Значок 20 (было 16), линия по-прежнему 1.6 px на экране. При наведении значок, надпись и стрелка едут влево на 30 px
-   (значок 20 + отступ 10) одной лентой: значок уходит за левый край и гаснет, надпись встаёт на место значка, стрелка
-   въезжает справа на место, где у соседней кнопки стоит её стрелка. Ширина кнопки не меняется — края лента не трогает.
-   Тайминг и кривые — те же, что у переката надписи и стрелки соседней кнопки (E03: 0.35 с, --wb-in / --wb-out). */
-.wwRisk .risknote__more.wbBtn { overflow: hidden; }
-.wwRisk .risknote__more > .wwRiskIco,
-.wwRisk .risknote__more > .wbBtn__text:not(.wwRiskIco),
-.wwRisk .risknote__more > span:has(> .wbArrow) {
-  transition: translate 0.35s var(--wb-out), opacity 0.35s var(--wb-out);
-}
-.wwRisk .risknote__more > span:has(> .wbArrow) {
-  position: absolute; right: 33px; top: 0; bottom: 0; display: flex !important; align-items: center;
-  translate: 30px 0; opacity: 0;
-}
-.wwRisk .risknote__more:is(:hover, :focus-visible) > .wwRiskIco { translate: -30px 0; opacity: 0; transition-timing-function: var(--wb-in); }
-.wwRisk .risknote__more:is(:hover, :focus-visible) > .wbBtn__text:not(.wwRiskIco) { translate: -30px 0; transition-timing-function: var(--wb-in); }
-.wwRisk .risknote__more:is(:hover, :focus-visible) > span:has(> .wbArrow) { translate: 0 0; opacity: 1; transition-timing-function: var(--wb-in); }
+/* Значок «?» и лента наведения под него (значок уезжает влево, надпись за ним, справа въезжает стрелка) сняты владельцем
+   11.12.2026: «убираем иконку вопроса». Кнопка ведёт себя как остальные кнопки E03. */
