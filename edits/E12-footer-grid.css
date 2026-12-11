@@ -41,8 +41,9 @@
   /* как меню шапки (E03) и appbooster: 0.5 с, ease; в покой — с задержкой 0.12 с, чтобы зазор между пунктами не давал вспышки */
   transition: opacity 0.5s ease 0.12s;
 }
+/* Чёрточка под ссылкой — 1 px, как разделители подвала (зазор сетки 1 px). Владелец 11.12.2026: «подчёркивание тоньше, как сепараторы». */
 .wwFoot__link::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 0.5em; height: 2px; background: var(--steel);
+  content: ""; position: absolute; left: 0; bottom: 0; width: 0.5em; height: 1px; background: var(--steel);
   transition: width 0.5s var(--ease-exit, cubic-bezier(1, 0, 0.28, 1));
 }
 .wwFoot__link:hover::after, .wwFoot__link:focus-visible::after { width: 100%; transition-timing-function: var(--ease-enter, cubic-bezier(0.72, 0, 0, 1)); }
